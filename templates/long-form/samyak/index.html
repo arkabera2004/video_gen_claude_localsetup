@@ -470,6 +470,210 @@
     background: rgba(34, 197, 94, 0.12); border: 1px solid var(--ok);
     font-family: var(--mono); font-weight: 700; font-size: 24px; color: var(--ok);
   }
+
+  /* ──────────────────────────────────────────────────
+     PHASE 7 — AUDIT & GOVERNANCE
+     Overline + headline, then a vertical 3-entry audit-log
+     timeline step-reveals one entry at a time (Who reviewed it /
+     What decision was made / Why it was approved), each new
+     entry drawing its own SVG connector line in via
+     stroke-dashoffset. A swapping caption strip carries the
+     audit-trail narration through to a SOX 404 badge, then a
+     receipt-style evidence-package card slides up and holds
+     until T8.
+     ────────────────────────────────────────────────── */
+  #phase7 { z-index: 7; }
+  #p7-overline { position: absolute; top: 90px; left: 140px; }
+  #p7-mark {
+    position: absolute; top: 148px; left: 140px;
+    width: 0; height: 4px; background: var(--accent); border-radius: 2px;
+  }
+  #p7-headline {
+    position: absolute; top: 206px; left: 140px; width: 1660px;
+    font-family: var(--sans); font-weight: 800; font-size: 56px; line-height: 1.2;
+    letter-spacing: -0.4px; color: var(--text-1);
+  }
+  #p7-timeline { position: absolute; top: 380px; left: 140px; width: 900px; height: 320px; }
+  #p7-timeline-svg { position: absolute; top: 22px; left: 22px; overflow: visible; }
+  #p7-line-1, #p7-line-2 { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+  .p7-row {
+    position: absolute; left: 0; width: 900px;
+    display: flex; align-items: center; gap: 22px;
+  }
+  #p7-row-1 { top: 0px; }
+  #p7-row-2 { top: 130px; }
+  #p7-row-3 { top: 260px; }
+  .p7-dot {
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    background: var(--panel-light); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-weight: 800; font-size: 22px; color: var(--accent-light);
+  }
+  .p7-label {
+    font-family: var(--mono); font-weight: 700; font-size: 32px; color: var(--text-1);
+  }
+  #p7-caption { position: absolute; top: 780px; left: 140px; width: 1200px; height: 56px; }
+  #p7-caption span {
+    position: absolute; top: 0; left: 0;
+    font-family: var(--sans); font-weight: 600; font-size: 34px; font-style: italic;
+    color: var(--text-2);
+  }
+  #p7-sox-badge {
+    position: absolute; top: 860px; left: 140px;
+    padding: 14px 28px; border-radius: 999px;
+    background: rgba(240, 115, 26, 0.12); border: 1px solid var(--accent);
+    font-family: var(--mono); font-weight: 700; font-size: 28px; color: var(--accent-light);
+  }
+  #p7-receipt-card {
+    position: absolute; top: 380px; left: 1140px; width: 660px; height: 250px;
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 22px;
+    padding: 36px 40px;
+    display: flex; flex-direction: column; justify-content: center; gap: 16px;
+  }
+  .p7-receipt-header { display: flex; align-items: center; gap: 18px; }
+  .p7-receipt-icon {
+    width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(34, 197, 94, 0.14); border: 1px solid var(--ok);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--sans); font-weight: 800; font-size: 26px; color: var(--ok);
+  }
+  .p7-receipt-title {
+    font-family: var(--mono); font-weight: 700; font-size: 26px;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted);
+  }
+  .p7-receipt-body {
+    font-family: var(--sans); font-weight: 700; font-size: 32px; line-height: 1.3;
+    color: var(--text-1);
+  }
+
+  /* ──────────────────────────────────────────────────
+     PHASE 8 — FINANCIAL CLOSE
+     Overline + headline, then a 4-chip "every activity / owner /
+     SLA / dependency" row quick-staggers in, a swapping caption
+     strip carries the "no status meetings" narration, then a
+     4-tile CFO dashboard mockup step-reveals one tile at a time
+     (Match rate / Exception trend / Value at risk / Progress vs.
+     prior cycle), and all 4 tiles pulse briefly in sequence on
+     "real-time visibility, real-time confidence" before holding
+     until T9.
+     ────────────────────────────────────────────────── */
+  #phase8 { z-index: 8; }
+  #p8-overline { position: absolute; top: 90px; left: 140px; }
+  #p8-mark {
+    position: absolute; top: 148px; left: 140px;
+    width: 0; height: 4px; background: var(--accent); border-radius: 2px;
+  }
+  #p8-headline {
+    position: absolute; top: 206px; left: 140px; width: 1660px;
+    font-family: var(--sans); font-weight: 800; font-size: 58px; line-height: 1.15;
+    letter-spacing: -0.4px; color: var(--text-1);
+  }
+  #p8-every-row {
+    position: absolute; top: 322px; left: 140px; width: 1660px;
+    display: flex; gap: 22px;
+  }
+  .p8-every-chip {
+    padding: 14px 26px; border-radius: 14px;
+    background: var(--panel-light); border: 1px solid var(--border);
+    font-family: var(--mono); font-weight: 600; font-size: 26px; color: var(--text-2);
+  }
+  #p8-caption { position: absolute; top: 424px; left: 140px; width: 1660px; height: 56px; }
+  #p8-caption span {
+    position: absolute; top: 0; left: 0;
+    font-family: var(--sans); font-weight: 600; font-size: 32px; font-style: italic;
+    color: var(--text-2);
+  }
+  #p8-dashboard-label {
+    position: absolute; top: 476px; left: 140px;
+    font-family: var(--mono); font-weight: 700; font-size: 24px;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted);
+  }
+  #p8-dashboard {
+    position: absolute; top: 510px; left: 140px; width: 1660px; height: 320px;
+    display: flex; gap: 24px;
+  }
+  .p8-tile {
+    width: 397px; height: 320px;
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 22px;
+    padding: 32px 34px;
+  }
+  .p8-tile-label {
+    font-family: var(--mono); font-weight: 700; font-size: 24px;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  .p8-tile-stat {
+    font-family: var(--sans); font-weight: 800; font-size: 64px;
+    letter-spacing: -1px; margin-bottom: 14px;
+  }
+  .p8-tile-sub {
+    font-family: var(--mono); font-weight: 600; font-size: 22px; color: var(--text-2);
+  }
+  .p8-tile-bar {
+    margin-top: 20px; height: 8px; border-radius: 4px; background: var(--panel-light);
+    overflow: hidden;
+  }
+  .p8-tile-bar-fill { height: 100%; border-radius: 4px; width: 0; }
+  #p8-tile-1 .p8-tile-stat { color: var(--ok); }
+  #p8-tile-2 .p8-tile-stat { color: var(--warn); }
+  #p8-tile-3 .p8-tile-stat { color: var(--danger); }
+  #p8-tile-4 .p8-tile-stat { color: var(--info-blue); }
+  #p8-bar-1 { background: var(--ok); }
+  #p8-bar-2 { background: var(--warn); }
+  #p8-bar-3 { background: var(--danger); }
+  #p8-bar-4 { background: var(--info-blue); }
+
+  /* ──────────────────────────────────────────────────
+     PHASE 9 — CLOSING
+     Four benefit pills quick-stagger in (narration names them
+     in rapid succession), a swapping caption strip carries the
+     "confidence in every number" pivot, then the Samyak logo
+     lock-up center-scales in, "Right. Complete. Correct." slam
+     in one word at a time paced to their own narration beats,
+     and the tagline fades in below — the final frame then holds
+     statically for the closing ~1.9s before the composition ends.
+     ────────────────────────────────────────────────── */
+  #phase9 { z-index: 9; }
+  #p9-pill-row {
+    position: absolute; top: 140px; left: 0; width: 1920px;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 22px;
+  }
+  .p9-pill {
+    padding: 16px 32px; border-radius: 999px;
+    background: var(--panel-light); border: 1.5px solid var(--border);
+    font-family: var(--mono); font-weight: 700; font-size: 28px; color: var(--text-1);
+    border-left: 4px solid transparent;
+  }
+  #p9-pill-1 { border-left-color: var(--ok); }
+  #p9-pill-2 { border-left-color: var(--info-blue); }
+  #p9-pill-3 { border-left-color: var(--accent); }
+  #p9-pill-4 { border-left-color: var(--purple); }
+  #p9-caption { position: absolute; top: 280px; left: 0; width: 1920px; height: 60px; text-align: center; }
+  #p9-caption span {
+    position: absolute; top: 0; left: 0; width: 100%;
+    font-family: var(--sans); font-weight: 600; font-size: 40px; font-style: italic;
+    color: var(--text-2);
+  }
+  #p9-logo {
+    position: absolute; top: 380px; left: 820px; width: 280px; height: 280px;
+    transform-origin: center;
+  }
+  #p9-words-row {
+    position: absolute; top: 690px; left: 0; width: 1920px;
+    display: flex; justify-content: center; gap: 44px;
+  }
+  .p9-word {
+    font-family: var(--sans); font-weight: 900; font-size: 84px;
+    letter-spacing: -1px; color: var(--accent);
+  }
+  #p9-tagline {
+    position: absolute; top: 830px; left: 0; width: 1920px; text-align: center;
+    font-family: var(--sans); font-weight: 600; font-size: 42px; color: var(--text-2);
+  }
+  #p9-final-mark {
+    position: absolute; top: 902px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 3px; background: var(--accent); border-radius: 2px;
+  }
 </style>
 </head>
 <body>
@@ -728,9 +932,124 @@
     </div>
    </div>
   </div>
-  <div id="phase7" class="clip phase" data-start="218.9" data-duration="28.1" data-track-index="1"></div>
-  <div id="phase8" class="clip phase" data-start="247.0" data-duration="36.4" data-track-index="1"></div>
-  <div id="phase9" class="clip phase" data-start="283.4" data-duration="26.15" data-track-index="1"></div>
+  <div id="phase7" class="clip phase" data-start="218.9" data-duration="28.1" data-track-index="1">
+   <div id="phase7-fx" class="phase-fx">
+    <div class="overline" id="p7-overline">AUDIT &amp; GOVERNANCE</div>
+    <div id="p7-mark"></div>
+    <div id="p7-headline">Most systems tell you what matched. Samyak tells you why.</div>
+
+    <div id="p7-timeline">
+      <svg id="p7-timeline-svg" width="4" height="260" viewBox="0 0 4 260">
+        <line id="p7-line-1" x1="2" y1="0" x2="2" y2="130"></line>
+        <line id="p7-line-2" x1="2" y1="130" x2="2" y2="260"></line>
+      </svg>
+      <div class="p7-row" id="p7-row-1">
+        <div class="p7-dot">1</div>
+        <div class="p7-label">Who reviewed it</div>
+      </div>
+      <div class="p7-row" id="p7-row-2">
+        <div class="p7-dot">2</div>
+        <div class="p7-label">What decision was made</div>
+      </div>
+      <div class="p7-row" id="p7-row-3">
+        <div class="p7-dot">3</div>
+        <div class="p7-label">Why it was approved</div>
+      </div>
+    </div>
+
+    <div id="p7-caption">
+      <span id="p7-cap-1">Every action, preserved.</span>
+      <span id="p7-cap-2">In an immutable audit log.</span>
+      <span id="p7-cap-3">Fully exportable.</span>
+      <span id="p7-cap-4">The evidence package is already waiting.</span>
+    </div>
+
+    <div id="p7-sox-badge">SOX 404 evidence standards</div>
+
+    <div id="p7-receipt-card">
+      <div class="p7-receipt-header">
+        <div class="p7-receipt-icon">&#10003;</div>
+        <div class="p7-receipt-title">Evidence Package</div>
+      </div>
+      <div class="p7-receipt-body">Generated in seconds. Not assembled over days.</div>
+    </div>
+   </div>
+  </div>
+  <div id="phase8" class="clip phase" data-start="247.0" data-duration="36.4" data-track-index="1">
+   <div id="phase8-fx" class="phase-fx">
+    <div class="overline" id="p8-overline">FINANCIAL CLOSE</div>
+    <div id="p8-mark"></div>
+    <div id="p8-headline">Samyak orchestrates the entire financial close.</div>
+
+    <div id="p8-every-row">
+      <div class="p8-every-chip" id="p8-every-1">Every activity</div>
+      <div class="p8-every-chip" id="p8-every-2">Every owner</div>
+      <div class="p8-every-chip" id="p8-every-3">Every SLA</div>
+      <div class="p8-every-chip" id="p8-every-4">Every dependency</div>
+    </div>
+
+    <div id="p8-caption">
+      <span id="p8-cap-1">Visible in real time. Blocking issues surface immediately.</span>
+      <span id="p8-cap-2">Leadership always knows what&rsquo;s delaying close.</span>
+      <span id="p8-cap-3">No status meetings. No spreadsheet trackers.</span>
+    </div>
+
+    <div id="p8-dashboard-label">Live Dashboard</div>
+    <div id="p8-dashboard">
+      <div class="p8-tile" id="p8-tile-1">
+        <div class="p8-tile-label">Match Rate</div>
+        <div class="p8-tile-stat">97.8%</div>
+        <div class="p8-tile-sub">up from 91% last cycle</div>
+        <div class="p8-tile-bar"><div class="p8-tile-bar-fill" id="p8-bar-1"></div></div>
+      </div>
+      <div class="p8-tile" id="p8-tile-2">
+        <div class="p8-tile-label">Exception Trend</div>
+        <div class="p8-tile-stat">&minus;18%</div>
+        <div class="p8-tile-sub">fewer than prior close</div>
+        <div class="p8-tile-bar"><div class="p8-tile-bar-fill" id="p8-bar-2"></div></div>
+      </div>
+      <div class="p8-tile" id="p8-tile-3">
+        <div class="p8-tile-label">Value at Risk</div>
+        <div class="p8-tile-stat">$2.4M</div>
+        <div class="p8-tile-sub">flagged, pending review</div>
+        <div class="p8-tile-bar"><div class="p8-tile-bar-fill" id="p8-bar-3"></div></div>
+      </div>
+      <div class="p8-tile" id="p8-tile-4">
+        <div class="p8-tile-label">Progress vs. Prior Cycle</div>
+        <div class="p8-tile-stat">+12%</div>
+        <div class="p8-tile-sub">days ahead of last close</div>
+        <div class="p8-tile-bar"><div class="p8-tile-bar-fill" id="p8-bar-4"></div></div>
+      </div>
+    </div>
+   </div>
+  </div>
+  <div id="phase9" class="clip phase" data-start="283.4" data-duration="26.15" data-track-index="1">
+   <div id="phase9-fx" class="phase-fx">
+    <div id="p9-pill-row">
+      <div class="p9-pill" id="p9-pill-1">High automation</div>
+      <div class="p9-pill" id="p9-pill-2">Fewer manual investigations</div>
+      <div class="p9-pill" id="p9-pill-3">Complete auditability</div>
+      <div class="p9-pill" id="p9-pill-4">Faster financial close</div>
+    </div>
+
+    <div id="p9-caption">
+      <span id="p9-cap-1">Confidence in every financial decision.</span>
+      <span id="p9-cap-2">Not just about matching numbers.</span>
+      <span id="p9-cap-3">Trusting every number that reaches your statements.</span>
+    </div>
+
+    <img id="p9-logo" src="assets/samyak-logo-dark.svg" alt="Samyak">
+
+    <div id="p9-words-row">
+      <div class="p9-word" id="p9-word-1">Right.</div>
+      <div class="p9-word" id="p9-word-2">Complete.</div>
+      <div class="p9-word" id="p9-word-3">Correct.</div>
+    </div>
+
+    <div id="p9-tagline">Financial reconciliation, done right.</div>
+    <div id="p9-final-mark"></div>
+   </div>
+  </div>
 
   <!--
   Narration — single track, replaces this comment in real videos.
@@ -1364,14 +1683,279 @@
   tl.to("#p6-check-3", { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, 216.76);
 
   // ============================================================
-  // TRANSITION phase6 -> phase7 at T7 (218.9s): fade the -fx wrapper out,
-  // finishing strictly before the framework hard-cuts phase6 at its own
-  // data-start + data-duration boundary. Phase7 is an empty placeholder
-  // (out of scope for this task) — its own clip-level visibility is
-  // entirely framework-managed, nothing to wire here yet.
+  // TRANSITION phase6 -> phase7 at T7 (218.9s): same blur + crossfade
+  // pattern as every other phase boundary.
   // ============================================================
-  tl.to("#phase6-fx", { opacity: 0, duration: 0.4, ease: "power1.in" }, T7 - 0.4);
+  tl.to("#phase6-fx", { filter: "blur(20px)", scale: 1.04, opacity: 0, duration: 0.5, ease: "power1.in" }, T7 - 0.5);
   tl.set("#phase6-fx", { opacity: 0 }, T7); // hard kill — non-linear seeks can't land mid-fade
+  tl.set("#phase7-fx", { filter: "blur(20px)", scale: 0.97, opacity: 0 }, T7);
+  tl.to("#phase7-fx", { opacity: 1, duration: 0.3, ease: "power1.inOut", overwrite: "auto" }, T7);
+  tl.to("#phase7-fx", { filter: "blur(0px)", scale: 1, duration: 0.5, ease: "power1.out", overwrite: "auto" }, T7 + 0.2);
+
+  // ============================================================
+  // PHASE 7 — AUDIT & GOVERNANCE (T7=218.9 -> T8=247.0)
+  // Real transcript.json word anchors: "Most" 221.485 (systems tell you
+  // what matched), "who" 225.425 (reviewed it), "What" 226.35 (decision),
+  // "Why" 227.7375 (approved), "And" 229.05 (every action taken), "All"
+  // 231.3125 (preserved in immutable log), "Fully" 233.875 (exportable),
+  // "SOX" 235.8125, "When" 238.4 (auditors ask, evidence already
+  // waiting), "Generated" 242.85 (in seconds).
+  // ============================================================
+  const P7 = T7 + 0.1;
+
+  gsap.set("#p7-overline", { y: 20, opacity: 0 });
+  gsap.set("#p7-mark", { width: 0 });
+  gsap.set("#p7-headline", { y: 24, opacity: 0 });
+  gsap.set("#p7-row-1", { x: -30, opacity: 0 });
+  gsap.set("#p7-row-2", { x: -30, opacity: 0 });
+  gsap.set("#p7-row-3", { x: -30, opacity: 0 });
+  gsap.set("#p7-line-1", { strokeDasharray: 130, strokeDashoffset: 130 });
+  gsap.set("#p7-line-2", { strokeDasharray: 130, strokeDashoffset: 130 });
+  gsap.set("#p7-cap-1", { opacity: 0 });
+  gsap.set("#p7-cap-2", { opacity: 0 });
+  gsap.set("#p7-cap-3", { opacity: 0 });
+  gsap.set("#p7-cap-4", { opacity: 0 });
+  gsap.set("#p7-sox-badge", { y: 14, opacity: 0 });
+  gsap.set("#p7-receipt-card", { y: 40, opacity: 0 });
+
+  // Beat 1 (P7 = 219.0s) — overline fades in.
+  tl.to("#p7-overline", { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, P7);
+
+  // Beat 2 (219.5s) — underline mark sweeps under the overline.
+  tl.to("#p7-mark", { width: 320, duration: 0.6, ease: "power2.out" }, 219.5);
+
+  // Beat 3 (221.485s, "Most reconciliation systems tell you what
+  // matched. Samyak tells you why.") — headline enters.
+  tl.to("#p7-headline", { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 221.485);
+
+  // Beats 4-6 (225.425 / 226.35 / 227.7375s, "who reviewed it. What
+  // decision was made. Why it was approved.") — the 3-entry audit-log
+  // timeline step-reveals one row at a time, anchored to each real word
+  // even though the gaps land under 3s — narration names them in rapid
+  // one-per-clause succession. Each row's own connecting line draws in
+  // via SVG stroke-dashoffset the moment the row below it appears —
+  // new geometry every time, satisfying the pacing rule on its own.
+  tl.to("#p7-row-1", { x: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 225.425);
+  tl.to("#p7-row-2", { x: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 226.35);
+  tl.to("#p7-line-1", { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 226.35);
+  tl.to("#p7-row-3", { x: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 227.7375);
+  tl.to("#p7-line-2", { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 227.7375);
+
+  // Beats 7-9 (229.05 / 231.3125 / 233.875s, "And every action taken
+  // along the way. All preserved in an immutable audit log. Fully
+  // exportable.") — a 3-line swapping caption strip carries the
+  // audit-trail narration; each line crossfades cleanly (outgoing
+  // opacity reaches 0 before the incoming line gains meaningful
+  // opacity — all 4 spans share the same absolute slot, so no layout
+  // collapse is needed).
+  tl.to("#p7-cap-1", { opacity: 1, duration: 0.4, ease: "power2.out" }, 229.05);
+  tl.to("#p7-cap-1", { opacity: 0, duration: 0.3, ease: "power1.in" }, 231.0);
+  tl.to("#p7-cap-2", { opacity: 1, duration: 0.4, ease: "power2.out" }, 231.3125);
+  tl.to("#p7-cap-2", { opacity: 0, duration: 0.3, ease: "power1.in" }, 233.55);
+  tl.to("#p7-cap-3", { opacity: 1, duration: 0.4, ease: "power2.out" }, 233.875);
+
+  // Beat 10 (235.8125s, "Aligned with SOX 404 evidence standards.") —
+  // the mono SOX badge appears.
+  tl.to("#p7-sox-badge", { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.5)" }, 235.8125);
+
+  // Beat 11 (238.4s, "When auditors ask six months later, the evidence
+  // package is already waiting.") — caption strip swaps once more,
+  // bridging to the receipt card.
+  tl.to("#p7-cap-3", { opacity: 0, duration: 0.3, ease: "power1.in" }, 238.05);
+  tl.to("#p7-cap-4", { opacity: 1, duration: 0.4, ease: "power2.out" }, 238.4);
+
+  // Beat 12 (242.85s, "Generated in seconds. Not assembled over days.")
+  // — the receipt-style evidence-package card slides up, held until T8.
+  tl.to("#p7-receipt-card", { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 242.85);
+
+  // ============================================================
+  // TRANSITION phase7 -> phase8 at T8 (247.0s): same blur + crossfade
+  // pattern as every other phase boundary.
+  // ============================================================
+  tl.to("#phase7-fx", { filter: "blur(20px)", scale: 1.04, opacity: 0, duration: 0.5, ease: "power1.in" }, T8 - 0.5);
+  tl.set("#phase7-fx", { opacity: 0 }, T8); // hard kill — non-linear seeks can't land mid-fade
+  tl.set("#phase8-fx", { filter: "blur(20px)", scale: 0.97, opacity: 0 }, T8);
+  tl.to("#phase8-fx", { opacity: 1, duration: 0.3, ease: "power1.inOut", overwrite: "auto" }, T8);
+  tl.to("#phase8-fx", { filter: "blur(0px)", scale: 1, duration: 0.5, ease: "power1.out", overwrite: "auto" }, T8 + 0.2);
+
+  // ============================================================
+  // PHASE 8 — FINANCIAL CLOSE (T8=247.0 -> T9=283.4)
+  // Real transcript.json word anchors: "Samyak" 249.925 (orchestrates
+  // the entire financial close), "Every" 252.825/253.925/254.8625/255.8
+  // (activity/owner/SLA/dependency), "Visible" 257.1375 (in real time),
+  // "Blocking" 258.6375, "Leadership" 261.0125, "No" 263.6875 (status
+  // meetings), "dashboard" 269.1, "Match" 271.5125, "Exception" 272.5625,
+  // "Value" 275.4 (at risk), "Progress" 277.05, "Real-time" 279.45 /
+  // 281.0125 (visibility / confidence).
+  // ============================================================
+  const P8 = T8 + 0.1;
+
+  gsap.set("#p8-overline", { y: 20, opacity: 0 });
+  gsap.set("#p8-mark", { width: 0 });
+  gsap.set("#p8-headline", { y: 24, opacity: 0 });
+  gsap.set("#p8-every-1", { y: 16, opacity: 0 });
+  gsap.set("#p8-every-2", { y: 16, opacity: 0 });
+  gsap.set("#p8-every-3", { y: 16, opacity: 0 });
+  gsap.set("#p8-every-4", { y: 16, opacity: 0 });
+  gsap.set("#p8-cap-1", { opacity: 0 });
+  gsap.set("#p8-cap-2", { opacity: 0 });
+  gsap.set("#p8-cap-3", { opacity: 0 });
+  gsap.set("#p8-dashboard-label", { y: 14, opacity: 0 });
+  gsap.set("#p8-tile-1", { y: 30, opacity: 0 });
+  gsap.set("#p8-tile-2", { y: 30, opacity: 0 });
+  gsap.set("#p8-tile-3", { y: 30, opacity: 0 });
+  gsap.set("#p8-tile-4", { y: 30, opacity: 0 });
+  gsap.set("#p8-bar-1", { width: 0 });
+  gsap.set("#p8-bar-2", { width: 0 });
+  gsap.set("#p8-bar-3", { width: 0 });
+  gsap.set("#p8-bar-4", { width: 0 });
+
+  // Beat 1 (P8 = 247.1s) — overline fades in.
+  tl.to("#p8-overline", { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, P8);
+
+  // Beat 2 (247.4s) — underline mark sweeps under the overline.
+  tl.to("#p8-mark", { width: 300, duration: 0.6, ease: "power2.out" }, 247.4);
+
+  // Beat 3 (249.925s, "Samyak orchestrates the entire financial
+  // close.") — headline enters.
+  tl.to("#p8-headline", { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 249.925);
+
+  // Beats 4-7 (252.825 / 253.925 / 254.8625 / 255.8s, "Every activity.
+  // Every owner. Every S L A. Every dependency.") — 4-chip row
+  // quick-staggers in, anchored to each real "Every" word even though
+  // consecutive gaps land under 1.1s — narration names all 4 in rapid
+  // one-per-clause succession.
+  tl.to("#p8-every-1", { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 252.825);
+  tl.to("#p8-every-2", { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 253.925);
+  tl.to("#p8-every-3", { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 254.8625);
+  tl.to("#p8-every-4", { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 255.8);
+
+  // Beats 8-10 (257.1375 / 261.0125 / 263.6875s, "Visible in real time.
+  // Blocking issues surface immediately." / "Leadership always knows
+  // what's delaying close." / "No status meetings. No spreadsheet
+  // trackers. No chasing updates.") — 3-line swapping caption strip,
+  // each crossfade clean (outgoing reaches 0 before incoming gains
+  // meaningful opacity; shared absolute slot needs no layout collapse).
+  tl.to("#p8-cap-1", { opacity: 1, duration: 0.4, ease: "power2.out" }, 257.1375);
+  tl.to("#p8-cap-1", { opacity: 0, duration: 0.3, ease: "power1.in" }, 260.6);
+  tl.to("#p8-cap-2", { opacity: 1, duration: 0.4, ease: "power2.out" }, 261.0125);
+  tl.to("#p8-cap-2", { opacity: 0, duration: 0.3, ease: "power1.in" }, 263.3);
+  tl.to("#p8-cap-3", { opacity: 1, duration: 0.4, ease: "power2.out" }, 263.6875);
+  tl.to("#p8-cap-3", { opacity: 0, duration: 0.3, ease: "power1.in" }, 268.9);
+
+  // Beat 11 (267.7s, "For CFOs, one live dashboard delivers everything
+  // that matters.") — the "Live Dashboard" label fades in above the
+  // tile grid, bridging the caption strip to the dashboard mockup (the
+  // gap from the prior caption entrance to the first tile would
+  // otherwise run past 7s without this beat).
+  tl.to("#p8-dashboard-label", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 267.7);
+
+  // Beats 12-15 (271.5125 / 272.5625 / 275.4 / 277.05s, "Match rates.
+  // Exception trends... Value at risk. Progress against previous close
+  // cycles.") — 4-tile CFO dashboard mockup step-reveals one tile at a
+  // time, each on its own real narration anchor.
+  tl.to("#p8-tile-1", { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 271.5125);
+  tl.to("#p8-bar-1", { width: "98%", duration: 0.5, ease: "power2.out" }, 271.6);
+  tl.to("#p8-tile-2", { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 272.5625);
+  tl.to("#p8-bar-2", { width: "40%", duration: 0.5, ease: "power2.out" }, 272.65);
+  tl.to("#p8-tile-3", { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 275.4);
+  tl.to("#p8-bar-3", { width: "24%", duration: 0.5, ease: "power2.out" }, 275.5);
+  tl.to("#p8-tile-4", { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 277.05);
+  tl.to("#p8-bar-4", { width: "62%", duration: 0.5, ease: "power2.out" }, 277.15);
+
+  // Beat 15 (279.45 / 281.0125s, "Real-time visibility. Real-time
+  // confidence.") — all 4 already-revealed tiles pulse briefly in
+  // sequence, twice (once per "real-time" clause). The tiles carry no
+  // new information, but the staggered sequence itself lands well
+  // inside the 5s window after the last tile reveal (277.5s) and again
+  // before the T9 crossfade, satisfying the pacing rule as a closing
+  // flourish.
+  tl.to(".p8-tile", { scale: 1.035, duration: 0.18, ease: "power1.inOut", yoyo: true, repeat: 1, stagger: 0.1 }, 279.45);
+  tl.to(".p8-tile", { scale: 1.035, duration: 0.18, ease: "power1.inOut", yoyo: true, repeat: 1, stagger: 0.1 }, 281.0125);
+
+  // ============================================================
+  // TRANSITION phase8 -> phase9 at T9 (283.4s): same blur + crossfade
+  // pattern as every other phase boundary.
+  // ============================================================
+  tl.to("#phase8-fx", { filter: "blur(20px)", scale: 1.04, opacity: 0, duration: 0.5, ease: "power1.in" }, T9 - 0.5);
+  tl.set("#phase8-fx", { opacity: 0 }, T9); // hard kill — non-linear seeks can't land mid-fade
+  tl.set("#phase9-fx", { filter: "blur(20px)", scale: 0.97, opacity: 0 }, T9);
+  tl.to("#phase9-fx", { opacity: 1, duration: 0.3, ease: "power1.inOut", overwrite: "auto" }, T9);
+  tl.to("#phase9-fx", { filter: "blur(0px)", scale: 1, duration: 0.5, ease: "power1.out", overwrite: "auto" }, T9 + 0.2);
+
+  // ============================================================
+  // PHASE 9 — CLOSING (T9=283.4 -> END=309.55, the full 26.15s closing
+  // arc — NOT a static hold. Real transcript.json word anchors: "High"
+  // 283.65, "Fewer" 284.725, "Complete" 286.775 (auditability), "Faster"
+  // 288.4, "confidence" 290.275 (in every financial decision), "Because"
+  // 293.925 (isn't just about matching numbers), "trusting" 297.625
+  // (every number...), "Samyak." 301.0125, "Right." 302.875, "Complete."
+  // 303.4875, "Correct." 304.4125, "Financial" 305.3125 (reconciliation,
+  // done right — the tagline), "right." 307.225 (final word, narration
+  // ends 307.95). Only the last ~1.9s (307.625 -> 309.55) is the
+  // deliberate static "breath" hold this rule's own exception allows.
+  // ============================================================
+  const P9 = T9 + 0.25;
+
+  gsap.set("#p9-pill-1", { y: 16, opacity: 0 });
+  gsap.set("#p9-pill-2", { y: 16, opacity: 0 });
+  gsap.set("#p9-pill-3", { y: 16, opacity: 0 });
+  gsap.set("#p9-pill-4", { y: 16, opacity: 0 });
+  gsap.set("#p9-cap-1", { opacity: 0 });
+  gsap.set("#p9-cap-2", { opacity: 0 });
+  gsap.set("#p9-cap-3", { opacity: 0 });
+  gsap.set("#p9-logo", { scale: 0.7, opacity: 0 });
+  gsap.set("#p9-word-1", { y: 24, opacity: 0, scale: 0.85 });
+  gsap.set("#p9-word-2", { y: 24, opacity: 0, scale: 0.85 });
+  gsap.set("#p9-word-3", { y: 24, opacity: 0, scale: 0.85 });
+  gsap.set("#p9-tagline", { y: 16, opacity: 0 });
+  gsap.set("#p9-final-mark", { width: 0 });
+
+  // Beats 1-4 (283.65 / 284.725 / 286.775 / 288.4s, "High automation.
+  // Fewer manual investigations. Complete auditability. Faster
+  // financial close.") — 4 benefit pills quick-stagger in: narration
+  // names all 4 in rapid one-per-clause succession, the sanctioned
+  // quick-stagger exception for a short named list.
+  tl.to("#p9-pill-1", { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.5)" }, 283.65);
+  tl.to("#p9-pill-2", { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.5)" }, 284.725);
+  tl.to("#p9-pill-3", { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.5)" }, 286.775);
+  tl.to("#p9-pill-4", { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.5)" }, 288.4);
+
+  // Beats 5-7 (290.275 / 293.925 / 297.625s, "confidence in every
+  // financial decision" / "Because reconciliation isn't just about
+  // matching numbers" / "trusting every number that reaches your
+  // financial statements") — 3-line swapping caption strip pivots from
+  // the feature-benefit pills to the trust thesis; each crossfade clean
+  // (outgoing reaches 0 before incoming gains meaningful opacity, shared
+  // absolute centered slot needs no layout collapse).
+  tl.to("#p9-cap-1", { opacity: 1, duration: 0.45, ease: "power2.out" }, 290.275);
+  tl.to("#p9-cap-1", { opacity: 0, duration: 0.3, ease: "power1.in" }, 293.55);
+  tl.to("#p9-cap-2", { opacity: 1, duration: 0.45, ease: "power2.out" }, 293.925);
+  tl.to("#p9-cap-2", { opacity: 0, duration: 0.3, ease: "power1.in" }, 297.25);
+  tl.to("#p9-cap-3", { opacity: 1, duration: 0.45, ease: "power2.out" }, 297.625);
+  tl.to("#p9-cap-3", { opacity: 0, duration: 0.3, ease: "power1.in" }, 300.7);
+
+  // Beat 8 (301.0125s, "Samyak.") — full logo lock-up center-scales in.
+  tl.to("#p9-logo", { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.4)" }, 301.0125);
+
+  // Beats 9-11 (302.875 / 303.4875 / 304.4125s, "Right. Complete.
+  // Correct.") — each word gets its own narration beat with a pause, so
+  // they're spaced to each word's real timestamp rather than a flat
+  // quick-stagger.
+  tl.to("#p9-word-1", { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 302.875);
+  tl.to("#p9-word-2", { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 303.4875);
+  tl.to("#p9-word-3", { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 304.4125);
+
+  // Beat 12 (305.3125s, "Financial reconciliation, done right.") — the
+  // tagline fades in below the word-slam.
+  tl.to("#p9-tagline", { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 305.3125);
+
+  // Beat 13 (307.225s, "right." — the final word of the narration) — a
+  // small accent underline sweeps in below the tagline as the very last
+  // visual beat, finishing by 307.625s. From here to END (309.55s) is a
+  // ~1.9s deliberate static hold — the composition's one "breath"
+  // exception, capped well under the 2.5s bound.
+  tl.to("#p9-final-mark", { width: 180, duration: 0.4, ease: "power2.out" }, 307.225);
 
   window.__timelines["main"] = tl;
 </script>
