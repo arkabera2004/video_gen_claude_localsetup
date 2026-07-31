@@ -1,0 +1,25 @@
+<!-- TTS pronunciation overrides for this video:
+     - ERP: "E R P" (true initialism)
+     - SOX 404: "socks four oh four" (finance-jargon shorthand, spoken as a word — not letter-by-letter)
+     - MT940: "M T nine forty" (true initialism + number, not spelled digit-by-digit as "nine four zero")
+     - CFOs: "C F Os" (true initialism, pluralized)
+     - AI: kept as "AI" — eleven_multilingual_v2 / Kokoro both read it correctly natively
+-->
+
+Every month, finance teams race against the clock. Yet despite E R P investments, reconciliation still delays the close. Not because transactions don't match. Because everything around matching is broken. Exceptions buried in email. Approvals scattered across inboxes. Adjustments made with no clear record of why. And months later, when auditors ask, teams spend hours reconstructing decisions from memory. The real problem isn't matching. It's control. Transparency. Auditability. That's exactly what Samyak was built to solve.
+
+Samyak is an AI-powered reconciliation platform built for finance teams that want faster closes without sacrificing governance. It automatically matches transactions, surfaces only the exceptions that truly require human judgment, and records every decision in a complete, immutable audit trail. Let's see how.
+
+Samyak connects directly to your financial ecosystem. General Ledger. Accounts Receivable. Payroll. Consolidation entries. And bank statements, parsed through a native SWIFT M T nine forty engine, not spreadsheet imports or manual formatting. No re-keying. No version confusion. And reconciliation doesn't stop with structured data. Upload a receipt, or simply snap a photo. Samyak's AI extracts the vendor, amount, currency, and date, assigning a confidence score to every field. If confidence is low, it asks for a quick human review. Nothing is silently accepted. Once confirmed, every transaction enters the same reconciliation engine. One workflow. One source of truth.
+
+Now the intelligence begins. Level One. Deterministic matching. Exact amounts. Invoice references. Purchase Orders. Business-day tolerance. Fast. Accurate. Reliable. Level Two. AI-powered fuzzy matching. Vendor name variations. Bank charges. Lump-sum payments intelligently decomposed using scalable subset-sum optimization. Not demo logic. Enterprise-scale reconciliation. Level Three. Intercompany validation. Cross-entity verification. Automatic elimination checks. Potential mismatches are identified before financial close, not after. Together, these three AI layers automatically reconcile the vast majority of transactions. Only the true exceptions remain.
+
+And that's where Samyak changes the game. Every exception is automatically prioritized. Not by age, but by financial impact and business risk. A suspicious wire instruction? Immediately escalated. An unusual vendor mismatch? Flagged before money leaves the organization. Each exception arrives with complete AI reasoning. What was checked. What matched. What failed. And exactly why. Analysts don't investigate from scratch. They decide. Approve. Escalate. Recover. Reject. Or request additional evidence. Need to write off an immaterial variance? Materiality rules are already enforced. Need to reverse a payment? Done. Without losing a single step of audit history.
+
+Approvals flow automatically, based on transaction type, value, and organizational policy. Treasury. Controllers. Finance leadership. Everyone works from one platform, with complete context. Need answers instantly? Ask Samyak's AI Copilot. Why is cash reconciliation lower this month? Show unreconciled payroll entries above fifty thousand. Which approvals are blocking close? Answers come directly from your live financial data. Grounded. Traceable. Never fabricated.
+
+This is where Samyak truly stands apart. Most reconciliation systems tell you what matched. Samyak tells you who reviewed it. What decision was made. Why it was approved. And every action taken along the way. All preserved in an immutable audit log. Fully exportable. Aligned with SOX 404 evidence standards. When auditors ask six months later, the evidence package is already waiting. Generated in seconds. Not assembled over days.
+
+But reconciliation is only part of the story. Samyak orchestrates the entire financial close. Every activity. Every owner. Every S L A. Every dependency. Visible in real time. Blocking issues surface immediately. Leadership always knows what's delaying close. No status meetings. No spreadsheet trackers. No chasing updates. For C F Os, one live dashboard delivers everything that matters. Match rates. Exception trends. Financial exposure. Value at risk. Progress against previous close cycles. Real-time visibility. Real-time confidence.
+
+High automation. Fewer manual investigations. Complete auditability. Faster financial close. But more importantly, confidence in every financial decision. Because reconciliation isn't just about matching numbers. It's about trusting every number that reaches your financial statements. Samyak. A name that means Right. Complete. Correct. Financial reconciliation, done right.
