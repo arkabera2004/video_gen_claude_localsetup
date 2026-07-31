@@ -63,6 +63,11 @@ def main() -> int:
     chapters_path = Path(sys.argv[2])
 
     transcript = json.loads((project_dir / "transcript.json").read_text())
+    # kokoro-tts.py / elevenlabs-tts.py write transcript.json as a flat list of
+    # {word, start, end} entries, not {"words": [...]}. Normalize so
+    # find_chapter_boundaries's dict-shaped contract still holds.
+    if isinstance(transcript, list):
+        transcript = {"words": transcript}
     chapter_openers = json.loads(chapters_path.read_text())
 
     boundaries = find_chapter_boundaries(transcript, chapter_openers)
