@@ -148,6 +148,168 @@
     font-family: var(--mono); font-weight: 600; font-size: 30px;
     color: var(--text-1); white-space: nowrap;
   }
+
+  /* ──────────────────────────────────────────────────
+     PHASE 3 — DATA INGESTION
+     Overline + headline, then a 4-item source-system row
+     step-reveals one system at a time. A SWIFT MT940 bank-
+     statement card mockup slides in when narration names the
+     parsing engine; a receipt-photo card mockup follows with
+     4 extracted fields, each getting its own confidence pill,
+     revealed one at a time. Closing beat: every ingestion
+     source visually converges toward a single "one source of
+     truth" badge before the T4 crossfade.
+     ────────────────────────────────────────────────── */
+  #phase3 { z-index: 3; }
+  #p3-overline { position: absolute; top: 90px; left: 140px; }
+  #p3-mark {
+    position: absolute; top: 148px; left: 140px;
+    width: 0; height: 4px; background: var(--accent); border-radius: 2px;
+  }
+  #p3-headline {
+    position: absolute; top: 208px; left: 140px; width: 1560px;
+    font-family: var(--sans); font-weight: 800; font-size: 62px; line-height: 1.15;
+    letter-spacing: -0.4px; color: var(--text-1);
+  }
+  #p3-source-row {
+    position: absolute; top: 372px; left: 140px; width: 1660px;
+    display: flex; gap: 26px;
+  }
+  .p3-pill {
+    display: flex; align-items: center; gap: 18px;
+    padding: 18px 30px; border-radius: 18px;
+    background: var(--panel-light); border: 1.5px solid var(--border);
+  }
+  .p3-pill-icon {
+    width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-weight: 800; font-size: 20px; color: #05070A;
+  }
+  .p3-pill-label {
+    font-family: var(--sans); font-weight: 700; font-size: 28px; color: var(--text-1);
+    white-space: nowrap;
+  }
+  #p3-cards-row { position: absolute; top: 490px; left: 140px; width: 1660px; }
+  #p3-bank-card {
+    position: absolute; top: 0; left: 0; width: 580px; height: 300px;
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 22px;
+    padding: 34px 38px;
+  }
+  #p3-receipt-card {
+    position: absolute; top: 0; left: 660px; width: 700px; height: 380px;
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 22px;
+    padding: 34px 38px;
+  }
+  .p3-card-header { display: flex; align-items: center; margin-bottom: 8px; }
+  .p3-card-title {
+    font-family: var(--mono); font-weight: 700; font-size: 26px;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted);
+  }
+  #p3-mt940-badge {
+    display: inline-block; margin-left: 18px; padding: 6px 16px; border-radius: 8px;
+    background: rgba(240, 115, 26, 0.14); border: 1px solid var(--accent);
+    font-family: var(--mono); font-weight: 700; font-size: 22px; color: var(--accent-light);
+  }
+  #p3-confirmed-badge {
+    position: absolute; top: 34px; right: 38px;
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(34, 197, 94, 0.14); border: 1px solid var(--ok);
+    font-family: var(--mono); font-weight: 700; font-size: 22px; color: var(--ok);
+  }
+  .p3-field-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 20px;
+  }
+  .p3-field-row.first { margin-top: 26px; }
+  .p3-field-label {
+    font-family: var(--mono); font-weight: 600; font-size: 26px; color: var(--text-2);
+  }
+  .p3-field-value {
+    font-family: var(--mono); font-weight: 700; font-size: 26px; color: var(--text-1);
+  }
+  .p3-confidence-pill {
+    margin-left: 14px; padding: 4px 14px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14); border: 1px solid var(--info-blue);
+    font-family: var(--mono); font-weight: 700; font-size: 20px; color: var(--info-blue);
+  }
+  #p3-caption { position: absolute; top: 902px; left: 140px; width: 1500px; height: 50px; }
+  #p3-caption span {
+    position: absolute; top: 0; left: 0;
+    font-family: var(--sans); font-weight: 600; font-size: 34px; font-style: italic;
+    color: var(--text-2);
+  }
+  #p3-truth-badge {
+    position: absolute; top: 958px; left: 660px; width: 600px; text-align: center;
+    font-family: var(--sans); font-weight: 800; font-size: 44px; color: var(--accent);
+  }
+
+  /* ──────────────────────────────────────────────────
+     PHASE 4 — AI MATCHING ENGINE
+     Overline + headline, then a 3-tier vertical stack reveals
+     one level card at a time (Deterministic / Fuzzy-Netting /
+     Intercompany), each card's sub-points step-revealing in
+     turn. A connecting spine draws down the left edge of the
+     stack once all three tiers are on screen, a stat pill
+     lands, then the closing line holds until T5.
+     ────────────────────────────────────────────────── */
+  #phase4 { z-index: 4; }
+  #p4-overline { position: absolute; top: 90px; left: 140px; }
+  #p4-headline {
+    position: absolute; top: 160px; left: 140px; width: 1560px;
+    font-family: var(--sans); font-weight: 800; font-size: 62px; line-height: 1.15;
+    letter-spacing: -0.4px; color: var(--text-1);
+  }
+  #p4-spine {
+    position: absolute; top: 260px; left: 100px; width: 4px; height: 0;
+    background: linear-gradient(180deg, var(--ok), var(--info-blue), var(--purple));
+    border-radius: 2px;
+  }
+  .p4-tier {
+    position: absolute; left: 140px; width: 1660px; height: 170px;
+    background: var(--panel); border: 1.5px solid var(--border); border-radius: 22px;
+    padding: 26px 36px;
+  }
+  #p4-tier-1 { top: 260px; }
+  #p4-tier-2 { top: 452px; }
+  #p4-tier-3 { top: 644px; }
+  .p4-tier-header { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+  .p4-tier-level {
+    font-family: var(--mono); font-weight: 700; font-size: 26px;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted);
+  }
+  .p4-tier-badge {
+    padding: 8px 22px; border-radius: 999px;
+    font-family: var(--mono); font-weight: 700; font-size: 24px;
+  }
+  #p4-badge-1 { background: rgba(34, 197, 94, 0.14); border: 1px solid var(--ok); color: var(--ok); }
+  #p4-badge-2 { background: rgba(56, 189, 248, 0.14); border: 1px solid var(--info-blue); color: var(--info-blue); }
+  #p4-badge-3 { background: rgba(168, 85, 247, 0.14); border: 1px solid var(--purple); color: var(--purple); }
+  .p4-tag {
+    padding: 8px 20px; border-radius: 999px;
+    background: var(--panel-light); border: 1px solid var(--border);
+    font-family: var(--mono); font-weight: 600; font-size: 22px; color: var(--text-2);
+  }
+  .p4-sub-row { display: flex; flex-wrap: wrap; gap: 16px; }
+  .p4-sub {
+    padding: 12px 22px; border-radius: 12px;
+    background: var(--panel-light); border: 1px solid var(--border);
+    font-family: var(--sans); font-weight: 600; font-size: 26px; color: var(--text-1);
+  }
+  .p4-sub-detail {
+    font-family: var(--mono); font-weight: 600; font-size: 22px; color: var(--text-muted);
+    margin-left: 8px;
+  }
+  #p4-stat-pill {
+    position: absolute; top: 852px; left: 140px;
+    padding: 14px 28px; border-radius: 999px;
+    background: rgba(240, 115, 26, 0.12); border: 1px solid var(--accent);
+    font-family: var(--mono); font-weight: 700; font-size: 26px; color: var(--accent-light);
+  }
+  #p4-summary {
+    position: absolute; top: 936px; left: 140px; width: 1660px;
+    font-family: var(--sans); font-weight: 800; font-size: 52px;
+    letter-spacing: -0.3px; color: var(--text-1);
+  }
 </style>
 </head>
 <body>
@@ -198,8 +360,133 @@
    </div>
   </div>
 
-  <div id="phase3" class="clip phase" data-start="55.6" data-duration="43.5" data-track-index="1"></div>
-  <div id="phase4" class="clip phase" data-start="99.1" data-duration="46.5" data-track-index="1"></div>
+  <div id="phase3" class="clip phase" data-start="55.6" data-duration="43.5" data-track-index="1">
+   <div id="phase3-fx" class="phase-fx">
+    <div class="overline" id="p3-overline">DATA INGESTION</div>
+    <div id="p3-mark"></div>
+    <div id="p3-headline">Connects directly to your financial ecosystem.</div>
+
+    <div id="p3-source-row">
+      <div class="p3-pill" id="p3-src-1">
+        <div class="p3-pill-icon" style="background:var(--accent);">GL</div>
+        <div class="p3-pill-label">General Ledger</div>
+      </div>
+      <div class="p3-pill" id="p3-src-2">
+        <div class="p3-pill-icon" style="background:var(--info-blue);">AR</div>
+        <div class="p3-pill-label">Accounts Receivable</div>
+      </div>
+      <div class="p3-pill" id="p3-src-3">
+        <div class="p3-pill-icon" style="background:var(--ok);">PR</div>
+        <div class="p3-pill-label">Payroll</div>
+      </div>
+      <div class="p3-pill" id="p3-src-4">
+        <div class="p3-pill-icon" style="background:var(--purple);">CE</div>
+        <div class="p3-pill-label">Consolidation</div>
+      </div>
+    </div>
+
+    <div id="p3-cards-row">
+      <div id="p3-bank-card">
+        <div class="p3-card-header">
+          <span class="p3-card-title">Bank Statement</span>
+          <span id="p3-mt940-badge">MT940</span>
+        </div>
+        <div class="p3-field-row first">
+          <span class="p3-field-label">Date</span>
+          <span class="p3-field-value">2026-07-29</span>
+        </div>
+        <div class="p3-field-row">
+          <span class="p3-field-label">Amount</span>
+          <span class="p3-field-value">$48,200.00</span>
+        </div>
+        <div class="p3-field-row">
+          <span class="p3-field-label">Reference</span>
+          <span class="p3-field-value">INV-20417</span>
+        </div>
+      </div>
+
+      <div id="p3-receipt-card">
+        <div class="p3-card-header">
+          <span class="p3-card-title">Receipt Photo</span>
+        </div>
+        <div id="p3-confirmed-badge">&#10003; Confirmed</div>
+        <div class="p3-field-row first">
+          <span class="p3-field-label">Vendor</span>
+          <span class="p3-field-value">Kestrel Supply Co.<span class="p3-confidence-pill">97%</span></span>
+        </div>
+        <div class="p3-field-row">
+          <span class="p3-field-label">Amount</span>
+          <span class="p3-field-value">$612.40<span class="p3-confidence-pill">99%</span></span>
+        </div>
+        <div class="p3-field-row">
+          <span class="p3-field-label">Currency</span>
+          <span class="p3-field-value">USD<span class="p3-confidence-pill">95%</span></span>
+        </div>
+        <div class="p3-field-row">
+          <span class="p3-field-label">Date</span>
+          <span class="p3-field-value">2026-07-28<span class="p3-confidence-pill">92%</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="p3-caption">
+      <span id="p3-caption-1">No re-keying. No version confusion.</span>
+      <span id="p3-caption-2">Reconciliation doesn&rsquo;t stop with structured data.</span>
+    </div>
+
+    <div id="p3-truth-badge">One source of truth.</div>
+   </div>
+  </div>
+
+  <div id="phase4" class="clip phase" data-start="99.1" data-duration="46.5" data-track-index="1">
+   <div id="phase4-fx" class="phase-fx">
+    <div class="overline" id="p4-overline">AI MATCHING ENGINE</div>
+    <div id="p4-headline">Now the intelligence begins.</div>
+
+    <div id="p4-spine"></div>
+
+    <div class="p4-tier" id="p4-tier-1">
+      <div class="p4-tier-header">
+        <span class="p4-tier-level">Level One</span>
+        <span class="p4-tier-badge" id="p4-badge-1">Deterministic</span>
+      </div>
+      <div class="p4-sub-row">
+        <div class="p4-sub" id="p4-l1-sp1">Exact amounts</div>
+        <div class="p4-sub" id="p4-l1-sp2">Invoice references</div>
+        <div class="p4-sub" id="p4-l1-sp3">Purchase Orders</div>
+        <div class="p4-sub" id="p4-l1-sp4">Business-day tolerance</div>
+      </div>
+    </div>
+
+    <div class="p4-tier" id="p4-tier-2">
+      <div class="p4-tier-header">
+        <span class="p4-tier-level">Level Two</span>
+        <span class="p4-tier-badge" id="p4-badge-2">Fuzzy &middot; Netting</span>
+        <span class="p4-tag" id="p4-tag-enterprise">Enterprise-scale</span>
+      </div>
+      <div class="p4-sub-row">
+        <div class="p4-sub" id="p4-l2-sp1">Vendor variations</div>
+        <div class="p4-sub" id="p4-l2-sp2">Bank charges</div>
+        <div class="p4-sub" id="p4-l2-sp3">Lump-sum payments<span class="p4-sub-detail" id="p4-l2-sp3-detail">&middot; subset-sum optimization</span></div>
+      </div>
+    </div>
+
+    <div class="p4-tier" id="p4-tier-3">
+      <div class="p4-tier-header">
+        <span class="p4-tier-level">Level Three</span>
+        <span class="p4-tier-badge" id="p4-badge-3">Intercompany</span>
+        <span class="p4-tag" id="p4-tag-preclose">Pre-close detection</span>
+      </div>
+      <div class="p4-sub-row">
+        <div class="p4-sub" id="p4-l3-sp1">Cross-entity verification</div>
+        <div class="p4-sub" id="p4-l3-sp2">Elimination checks</div>
+      </div>
+    </div>
+
+    <div id="p4-stat-pill">Vast majority auto-reconciled</div>
+    <div id="p4-summary">Only the true exceptions remain.</div>
+   </div>
+  </div>
   <div id="phase5" class="clip phase" data-start="145.6" data-duration="43.5" data-track-index="1"></div>
   <div id="phase6" class="clip phase" data-start="189.1" data-duration="29.8" data-track-index="1"></div>
   <div id="phase7" class="clip phase" data-start="218.9" data-duration="28.1" data-track-index="1"></div>
@@ -374,14 +661,241 @@
   tl.to("#p2-chip-row", { opacity: 0, duration: 0.4, ease: "power1.in" }, 53.59);
 
   // ============================================================
-  // TRANSITION phase2 -> phase3 at T3 (55.6s): fade the -fx wrapper out,
-  // finishing strictly before the framework hard-cuts phase2 at its own
-  // data-start + data-duration boundary. Phase3 is an empty placeholder
-  // (built in Task 8) — its own clip-level visibility is entirely
-  // framework-managed, nothing to wire here yet.
+  // TRANSITION phase2 -> phase3 at T3 (55.6s): blur + crossfade on the
+  // -fx wrappers, same pattern as the phase1 -> phase2 transition above.
   // ============================================================
   tl.to("#phase2-fx", { opacity: 0, duration: 0.4, ease: "power1.in" }, T3 - 0.4);
   tl.set("#phase2-fx", { opacity: 0 }, T3); // hard kill — non-linear seeks can't land mid-fade
+  tl.set("#phase3-fx", { filter: "blur(20px)", scale: 0.97, opacity: 0 }, T3);
+  tl.to("#phase3-fx", { opacity: 1, duration: 0.3, ease: "power1.inOut", overwrite: "auto" }, T3);
+  tl.to("#phase3-fx", { filter: "blur(0px)", scale: 1, duration: 0.5, ease: "power1.out", overwrite: "auto" }, T3 + 0.2);
+
+  // ============================================================
+  // PHASE 3 — DATA INGESTION (T3=55.6 -> T4=99.1)
+  // Real transcript.json word anchors (grepped via a flat-array query,
+  // same as Phase 1/2): "General" 58.9, "Accounts" 59.86, "Payroll." 61.21,
+  // "Consolidation" 61.85, "SWIFT" 65.22, "snap" 76.79, "vendor," 79.74,
+  // "amount," 80.22, "currency," 80.75, "date," 81.4, "Once" 90.71,
+  // "source" 97.09, "truth." 97.51.
+  // ============================================================
+  const P3 = T3 + 0.1;
+
+  gsap.set("#p3-overline", { y: 20, opacity: 0 });
+  gsap.set("#p3-mark", { width: 0 });
+  gsap.set("#p3-headline", { y: 24, opacity: 0 });
+  gsap.set("#p3-src-1", { x: -30, opacity: 0 });
+  gsap.set("#p3-src-2", { x: -30, opacity: 0 });
+  gsap.set("#p3-src-3", { x: -30, opacity: 0 });
+  gsap.set("#p3-src-4", { x: -30, opacity: 0 });
+  gsap.set("#p3-bank-card", { y: 30, opacity: 0 });
+  gsap.set("#p3-mt940-badge", { opacity: 0, scale: 0.8 });
+  gsap.set("#p3-receipt-card", { y: 30, opacity: 0 });
+  gsap.set("#p3-confirmed-badge", { opacity: 0, scale: 0.8 });
+  gsap.set("#p3-caption-1", { opacity: 0 });
+  gsap.set("#p3-caption-2", { opacity: 0 });
+  gsap.set("#p3-truth-badge", { opacity: 0, scale: 0.85 });
+  // Receipt fields (revealed one at a time, each a new confidence-pill
+  // beat) are hidden individually so the card can enter with fields
+  // still blank, per step-by-step-reveal.md's hidden-until-reveal pattern.
+  document.querySelectorAll("#p3-receipt-card .p3-field-row").forEach((el) => {
+    gsap.set(el, { x: -20, opacity: 0 });
+  });
+
+  // Beat 1 (P3 = 55.7s) — overline fades in.
+  tl.to("#p3-overline", { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, P3);
+
+  // Beat 2 (56.3s) — underline mark sweeps under the overline.
+  tl.to("#p3-mark", { width: 260, duration: 0.6, ease: "power2.out" }, 56.3);
+
+  // Beat 3 (57.0s, "to your financial ecosystem") — headline enters.
+  tl.to("#p3-headline", { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 57.0);
+
+  // Beats 4-7 (58.9 / 61.9 / 64.9 / 67.9s) — 4-item source row step-reveals
+  // one system at a time, spread to the required >=3.0s minimum spacing
+  // per step-by-step-reveal.md (real narration names all 4 within ~3.7s,
+  // same "anchor first item, spread the rest" treatment as Phase 1's
+  // ghost checklist). Anchored to "General" (58.9) / "Accounts" (59.86) /
+  // "Payroll." (61.21) / "Consolidation" (61.85).
+  tl.to("#p3-src-1", { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 58.9);
+  tl.to("#p3-src-2", { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 61.9);
+  tl.to("#p3-src-3", { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 64.9);
+  tl.to("#p3-src-4", { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 67.9);
+
+  // Beat 8 (65.3s, "SWIFT M T nine forty engine") — bank-statement card
+  // mockup slides in with its 3 parsed fields (date/amount/reference).
+  tl.to("#p3-bank-card", { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 65.3);
+
+  // Beat 9 (66.0s) — MT940 mono badge pops onto the card header.
+  tl.to("#p3-mt940-badge", { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 66.0);
+
+  // Beat 10 (70.0s, "No re-keying. No version confusion.") — caption 1.
+  tl.to("#p3-caption-1", { opacity: 1, duration: 0.5, ease: "power2.out" }, 70.0);
+
+  // Beat 11 (72.9 / 73.2s, "reconciliation doesn't stop with structured
+  // data") — caption swap. Caption-1's fade-out is timed so it reaches
+  // opacity 0 at the exact instant caption-2 begins (same absolutely-
+  // positioned rectangle) — clean handoff, no mid-ramp co-render, per the
+  // overlapping-element lesson from Task 7's Phase 1 aside captions.
+  tl.to("#p3-caption-1", { opacity: 0, duration: 0.3, ease: "power1.in" }, 72.9);
+  tl.to("#p3-caption-2", { opacity: 1, duration: 0.4, ease: "power1.out" }, 73.2);
+
+  // Beat 12 (76.8s, "snap a photo") — receipt-photo card mockup appears.
+  tl.to("#p3-receipt-card", { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 76.8);
+
+  // Beats 13-16 (79.7 / 82.7 / 85.7 / 88.7s) — 4 extracted fields
+  // (vendor/amount/currency/date), each with its own confidence pill,
+  // revealed one at a time, spread to the required >=3.0s minimum
+  // spacing. Anchored to "vendor," (79.74) / "amount," (80.22) /
+  // "currency," (80.75) / "date," (81.4).
+  const p3ReceiptRows = document.querySelectorAll("#p3-receipt-card .p3-field-row");
+  tl.to(p3ReceiptRows[0], { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 79.7);
+  tl.to(p3ReceiptRows[1], { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 82.7);
+  tl.to(p3ReceiptRows[2], { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 85.7);
+  tl.to(p3ReceiptRows[3], { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 88.7);
+
+  // Beat 17 (90.7s, "Once confirmed") — confirmed checkmark badge pops
+  // onto the receipt card.
+  tl.to("#p3-confirmed-badge", { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 90.7);
+
+  // Beat 18 (92.0s) — caption 2 clears out ahead of the convergence beat
+  // (no new element replaces it in that slot, so no overlap risk).
+  tl.to("#p3-caption-2", { opacity: 0, duration: 0.4, ease: "power1.in" }, 92.0);
+
+  // Beat 19 (94.6s, "One workflow. One source of truth.") — closing beat:
+  // every ingestion source (4-pill row, bank card, receipt card) visually
+  // converges via simple x/y/scale/opacity tweens toward a single funnel
+  // point, fading fully to 0 (not partial) so there is no readability
+  // overlap with the "One source of truth." badge that follows.
+  tl.to("#p3-source-row", { x: 0, y: 520, scale: 0.45, opacity: 0, duration: 1.1, ease: "power2.inOut" }, 94.6);
+  tl.to("#p3-bank-card", { x: 520, y: 330, scale: 0.4, opacity: 0, duration: 1.1, ease: "power2.inOut" }, 94.6);
+  tl.to("#p3-receipt-card", { x: -200, y: 280, scale: 0.4, opacity: 0, duration: 1.1, ease: "power2.inOut" }, 94.6);
+
+  // Beat 20 (95.8s) — "One source of truth." badge lands once the
+  // converging elements have fully faded (clean handoff, zero overlap).
+  tl.to("#p3-truth-badge", { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, 95.8);
+
+  // ============================================================
+  // TRANSITION phase3 -> phase4 at T4 (99.1s): same blur + crossfade
+  // pattern as every other phase boundary.
+  // ============================================================
+  tl.to("#phase3-fx", { filter: "blur(20px)", scale: 1.04, opacity: 0, duration: 0.5, ease: "power1.in" }, T4 - 0.5);
+  tl.set("#phase3-fx", { opacity: 0 }, T4); // hard kill — non-linear seeks can't land mid-fade
+  tl.set("#phase4-fx", { filter: "blur(20px)", scale: 0.97, opacity: 0 }, T4);
+  tl.to("#phase4-fx", { opacity: 1, duration: 0.3, ease: "power1.inOut", overwrite: "auto" }, T4);
+  tl.to("#phase4-fx", { filter: "blur(0px)", scale: 1, duration: 0.5, ease: "power1.out", overwrite: "auto" }, T4 + 0.2);
+
+  // ============================================================
+  // PHASE 4 — AI MATCHING ENGINE (T4=99.1 -> T5=145.6)
+  // Real transcript.json word anchors: "Deterministic" 101.93, "Exact"
+  // 103.36, "Invoice" 104.63, "Purchase" 106.05, "Business-day" 107.06,
+  // "Level Two." 110.6, "Vendor" 113.24, "Bank" 114.75, "Lump-sum" 115.86,
+  // "subset-sum" 119.01, "Enterprise-scale" 122.13, "Level Three." 124.36,
+  // "Cross-entity" 127.26, "Automatic" 129.09, "Together," 136.36,
+  // "majority" 140.55, "Only" 142.56.
+  // ============================================================
+  const P4 = T4 + 0.1;
+
+  gsap.set("#p4-overline", { y: 20, opacity: 0 });
+  gsap.set("#p4-headline", { y: 24, opacity: 0 });
+  gsap.set("#p4-tier-1", { y: 40, opacity: 0 });
+  gsap.set("#p4-tier-2", { y: 40, opacity: 0 });
+  gsap.set("#p4-tier-3", { y: 40, opacity: 0 });
+  gsap.set("#p4-l1-sp1", { y: 14, opacity: 0 });
+  gsap.set("#p4-l1-sp2", { y: 14, opacity: 0 });
+  gsap.set("#p4-l1-sp3", { y: 14, opacity: 0 });
+  gsap.set("#p4-l1-sp4", { y: 14, opacity: 0 });
+  gsap.set("#p4-l2-sp1", { y: 14, opacity: 0 });
+  gsap.set("#p4-l2-sp2", { y: 14, opacity: 0 });
+  gsap.set("#p4-l2-sp3", { y: 14, opacity: 0 });
+  gsap.set("#p4-l2-sp3-detail", { opacity: 0 });
+  gsap.set("#p4-tag-enterprise", { y: 12, opacity: 0 });
+  gsap.set("#p4-l3-sp1", { y: 14, opacity: 0 });
+  gsap.set("#p4-l3-sp2", { y: 14, opacity: 0 });
+  gsap.set("#p4-tag-preclose", { y: 12, opacity: 0 });
+  gsap.set("#p4-spine", { height: 0 });
+  gsap.set("#p4-stat-pill", { y: 16, opacity: 0 });
+  gsap.set("#p4-summary", { y: 20, opacity: 0 });
+
+  // Beat 1 (P4 = 99.2s) — overline fades in.
+  tl.to("#p4-overline", { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, P4);
+
+  // Beat 2 (100.0s, "the intelligence begins") — headline enters.
+  tl.to("#p4-headline", { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 100.0);
+
+  // Beat 3 (101.9s, "Deterministic matching") — Level One tier card
+  // slides in with its "Deterministic" badge (--ok accent).
+  tl.to("#p4-tier-1", { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 101.9);
+
+  // Beats 4-7 (103.4 / 106.4 / 109.4 / 112.4s) — Level One's 4 sub-points
+  // step-reveal one at a time, spread to the required >=3.0s minimum
+  // spacing (4 items, not eligible for the 2-3-item quick exception).
+  // Anchored to "Exact" (103.36) / "Invoice" (104.63) / "Purchase"
+  // (106.05) / "Business-day" (107.06).
+  tl.to("#p4-l1-sp1", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 103.4);
+  tl.to("#p4-l1-sp2", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 106.4);
+  tl.to("#p4-l1-sp3", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 109.4);
+
+  // Beat 8 (110.6s, "Level Two") — Level Two tier card slides in with its
+  // "Fuzzy / Netting" badge (--info-blue accent), while Level One's last
+  // sub-point is still due (different card, no spacing conflict).
+  tl.to("#p4-tier-2", { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 110.6);
+
+  tl.to("#p4-l1-sp4", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 112.4);
+
+  // Beats 9-11 (113.3 / 114.8 / 115.9s) — Level Two's 3 sub-points reveal
+  // in quick stagger (narration names all 3 in one continuous breath —
+  // the explicit 2-3-item exception in step-by-step-reveal.md). Anchored
+  // to "Vendor" (113.24) / "Bank" (114.75) / "Lump-sum" (115.86).
+  tl.to("#p4-l2-sp1", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 113.3);
+  tl.to("#p4-l2-sp2", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 114.8);
+  tl.to("#p4-l2-sp3", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 115.9);
+
+  // Beat 12 (119.0s, "subset-sum optimization") — content-morph beat:
+  // the subset-sum detail appends onto the Lump-sum chip already on
+  // screen (new content in an existing slot).
+  tl.to("#p4-l2-sp3-detail", { opacity: 1, duration: 0.4, ease: "power1.out" }, 119.0);
+
+  // Beat 13 (122.1s, "Enterprise-scale reconciliation") — a new tag pill
+  // lands on the Level Two card (fills what would otherwise be a gap
+  // before Level Three's card).
+  tl.to("#p4-tag-enterprise", { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 122.1);
+
+  // Beat 14 (124.4s, "Level Three") — Level Three tier card slides in
+  // with its "Intercompany" badge (--purple accent).
+  tl.to("#p4-tier-3", { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 124.4);
+
+  // Beats 15-16 (127.3 / 129.7s) — Level Three's 2 sub-points reveal in
+  // quick stagger (2-item exception). Anchored to "Cross-entity" (127.26)
+  // / "Automatic" (129.09).
+  tl.to("#p4-l3-sp1", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 127.3);
+  tl.to("#p4-l3-sp2", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 129.7);
+
+  // Beat 17 (131.6s, "Potential mismatches ... before financial close")
+  // — a new tag pill lands on the Level Three card.
+  tl.to("#p4-tag-preclose", { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 131.6);
+
+  // Beat 18 (136.5s, "Together, these three AI layers") — a connecting
+  // spine draws down the left edge of the 3-tier stack (new geometry,
+  // fills what would otherwise be a >5s gap after the Level Three tag).
+  tl.to("#p4-spine", { height: 554, duration: 0.8, ease: "power2.out" }, 136.5);
+
+  // Beat 19 (139.5s, "the vast majority of transactions") — stat pill
+  // lands below the stack.
+  tl.to("#p4-stat-pill", { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 139.5);
+
+  // Beat 20 (142.6s, "Only the true exceptions remain.") — closing
+  // summary line fades in, held until the T5 crossfade.
+  tl.to("#p4-summary", { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 142.6);
+
+  // ============================================================
+  // TRANSITION phase4 -> phase5 at T5 (145.6s): fade the -fx wrapper out,
+  // finishing strictly before the framework hard-cuts phase4 at its own
+  // data-start + data-duration boundary. Phase5 is an empty placeholder
+  // (out of scope for this task) — its own clip-level visibility is
+  // entirely framework-managed, nothing to wire here yet.
+  // ============================================================
+  tl.to("#phase4-fx", { opacity: 0, duration: 0.4, ease: "power1.in" }, T5 - 0.4);
+  tl.set("#phase4-fx", { opacity: 0 }, T5); // hard kill — non-linear seeks can't land mid-fade
 
   window.__timelines["main"] = tl;
 </script>
