@@ -34,28 +34,177 @@
   }
   .clip { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; }
   .phase { visibility: hidden; }
+  /* Framework owns visibility/opacity on .clip.phase elements (scheduled by
+     data-start/data-duration) — never GSAP-animate those directly. Crossfade
+     motion (blur/scale/opacity) targets this inner wrapper instead. */
+  .phase-fx { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; }
+
+  /* ──────────────────────────────────────────────────
+     SHARED — mono overline, used by every chapter.
+     ────────────────────────────────────────────────── */
+  .overline {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 34px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ──────────────────────────────────────────────────
+     PHASE 1 — HOOK
+     Cold open on black. Problem statement builds line by
+     line, a ghost checklist of buried process debt reveals
+     one item at a time (struck through — these are hidden
+     costs, not wins), then the triad slams in as the pivot
+     to the brand promise. Favicon confirms the brand tie.
+     ────────────────────────────────────────────────── */
+  #phase1 { z-index: 1; }
+  #p1-ambient {
+    position: absolute;
+    inset: -200px;
+    background: radial-gradient(circle at 22% 30%, rgba(240, 115, 26, 0.10), transparent 58%);
+    pointer-events: none;
+  }
+  #p1-overline { position: absolute; top: 90px; left: 140px; }
+  #p1-mark {
+    position: absolute; top: 148px; left: 140px;
+    width: 0; height: 4px; background: var(--accent); border-radius: 2px;
+  }
+  #p1-headline {
+    position: absolute; top: 208px; left: 140px; width: 1520px;
+    font-family: var(--sans); font-weight: 800; font-size: 72px; line-height: 1.12;
+    letter-spacing: -0.5px; color: var(--text-1);
+  }
+  #p1-subline {
+    position: absolute; top: 430px; left: 140px; width: 1520px;
+    font-family: var(--sans); font-weight: 600; font-size: 38px; line-height: 1.3;
+    color: var(--text-2);
+  }
+  .p1-checklist { position: absolute; top: 522px; left: 140px; width: 900px; }
+  .p1-item {
+    display: flex; align-items: center; gap: 18px;
+    font-family: var(--mono); font-weight: 600; font-size: 40px;
+    color: var(--text-muted); text-decoration: line-through;
+    text-decoration-color: var(--danger); text-decoration-thickness: 3px;
+    opacity: 0.6; margin-bottom: 16px;
+  }
+  .p1-item::before {
+    content: "×"; text-decoration: none; color: var(--danger);
+    font-family: var(--sans); font-weight: 800; font-size: 34px;
+  }
+  #p1-aside {
+    position: absolute; top: 760px; left: 140px; width: 1400px; height: 56px;
+    font-family: var(--sans); font-weight: 600; font-size: 42px; font-style: italic;
+    color: var(--text-2);
+  }
+  #p1-aside span { position: absolute; top: 0; left: 0; }
+  .p1-triad-row {
+    position: absolute; top: 860px; left: 140px; width: 1640px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 30px;
+  }
+  .p1-triad-word {
+    font-family: var(--sans); font-weight: 900; font-size: 82px;
+    letter-spacing: -1px; color: var(--accent);
+  }
+  #p1-favicon { width: 76px; height: 76px; }
+
+  /* ──────────────────────────────────────────────────
+     PHASE 2 — INTRODUCTION
+     Logo lock-up centered, positioning statement resolves
+     below it, three capability chips step-reveal paced to
+     narration, then the whole stage collapses: logo shrinks
+     to the top-left brand-chrome corner that persists across
+     the remaining chapters, statement + chips fade out.
+     ────────────────────────────────────────────────── */
+  #phase2 { z-index: 2; }
+  /* Natural/final CSS position is the small top-left brand-chrome corner —
+     the "big, centered" intro state is reached purely via GSAP x/y/scale
+     transforms (never left/top) so motion stays sub-pixel smooth. */
+  #p2-logo {
+    position: absolute; left: 170px; top: 130px;
+    width: 170px; height: 170px;
+    transform-origin: top left;
+  }
+  #p2-statement {
+    position: absolute; top: 610px; left: 260px; width: 1400px;
+    text-align: center;
+    font-family: var(--sans); font-weight: 600; font-size: 44px; line-height: 1.35;
+    color: var(--text-2);
+  }
+  .p2-mark-wrap { position: relative; display: inline-block; }
+  #p2-mark {
+    position: absolute; left: -6px; right: -6px; bottom: 4px; top: 8px;
+    background: rgba(240, 115, 26, 0.22); border-radius: 4px;
+    width: 0; z-index: -1;
+  }
+  #p2-chip-row {
+    position: absolute; top: 760px; left: 260px; width: 1400px;
+    display: flex; justify-content: center; gap: 24px;
+  }
+  .p2-chip {
+    padding: 16px 32px; border-radius: 999px;
+    background: var(--panel-light); border: 1.5px solid var(--border);
+    font-family: var(--mono); font-weight: 600; font-size: 30px;
+    color: var(--text-1); white-space: nowrap;
+  }
 </style>
 </head>
 <body>
 <div id="root"
      data-composition-id="main"
      data-start="0"
-     data-duration="310"
+     data-duration="309.55"
      data-width="1920"
      data-height="1080">
 
-  <!-- Placeholder data-start values below are sequential (0..8) purely to avoid
-       same-track overlap during lint. Task 7 replaces every data-start/data-duration
-       with real values derived from chapter-timings.json and the narration duration. -->
-  <div id="phase1" class="clip phase" data-start="0" data-duration="1" data-track-index="1"></div>
-  <div id="phase2" class="clip phase" data-start="1" data-duration="1" data-track-index="1"></div>
-  <div id="phase3" class="clip phase" data-start="2" data-duration="1" data-track-index="1"></div>
-  <div id="phase4" class="clip phase" data-start="3" data-duration="1" data-track-index="1"></div>
-  <div id="phase5" class="clip phase" data-start="4" data-duration="1" data-track-index="1"></div>
-  <div id="phase6" class="clip phase" data-start="5" data-duration="1" data-track-index="1"></div>
-  <div id="phase7" class="clip phase" data-start="6" data-duration="1" data-track-index="1"></div>
-  <div id="phase8" class="clip phase" data-start="7" data-duration="1" data-track-index="1"></div>
-  <div id="phase9" class="clip phase" data-start="8" data-duration="1" data-track-index="1"></div>
+  <div id="phase1" class="clip phase" data-start="0" data-duration="34.1" data-track-index="1">
+   <div id="phase1-fx" class="phase-fx">
+    <div id="p1-ambient"></div>
+    <div class="overline" id="p1-overline">THE CLOSE PROBLEM</div>
+    <div id="p1-mark"></div>
+    <div id="p1-headline">Reconciliation still delays the close.</div>
+    <div id="p1-subline">Not because transactions don&rsquo;t match.</div>
+    <div class="p1-checklist">
+      <div class="p1-item" id="p1-item-1">Exceptions</div>
+      <div class="p1-item" id="p1-item-2">Approvals</div>
+      <div class="p1-item" id="p1-item-3">Adjustments</div>
+    </div>
+    <div id="p1-aside">
+      <span id="p1-aside-1">Auditors ask, months later.</span>
+      <span id="p1-aside-2">The real problem isn&rsquo;t matching.</span>
+    </div>
+    <div class="p1-triad-row">
+      <div class="p1-triad-word" id="p1-triad-1">Control.</div>
+      <div class="p1-triad-word" id="p1-triad-2">Transparency.</div>
+      <div class="p1-triad-word" id="p1-triad-3">Auditability.</div>
+      <img id="p1-favicon" src="assets/samyak-favicon.svg" alt="">
+    </div>
+   </div>
+  </div>
+
+  <div id="phase2" class="clip phase" data-start="34.1" data-duration="21.5" data-track-index="1">
+   <div id="phase2-fx" class="phase-fx">
+    <img id="p2-logo" src="assets/samyak-logo-dark.svg" alt="Samyak">
+    <div id="p2-statement">
+      AI-powered reconciliation, built for
+      <span class="p2-mark-wrap"><span id="p2-mark"></span>governed, faster closes</span>.
+    </div>
+    <div id="p2-chip-row">
+      <div class="p2-chip" id="p2-chip-1">Automated matching</div>
+      <div class="p2-chip" id="p2-chip-2">Exception surfacing</div>
+      <div class="p2-chip" id="p2-chip-3">Immutable audit trail</div>
+    </div>
+   </div>
+  </div>
+
+  <div id="phase3" class="clip phase" data-start="55.6" data-duration="43.5" data-track-index="1"></div>
+  <div id="phase4" class="clip phase" data-start="99.1" data-duration="46.5" data-track-index="1"></div>
+  <div id="phase5" class="clip phase" data-start="145.6" data-duration="43.5" data-track-index="1"></div>
+  <div id="phase6" class="clip phase" data-start="189.1" data-duration="29.8" data-track-index="1"></div>
+  <div id="phase7" class="clip phase" data-start="218.9" data-duration="28.1" data-track-index="1"></div>
+  <div id="phase8" class="clip phase" data-start="247.0" data-duration="36.4" data-track-index="1"></div>
+  <div id="phase9" class="clip phase" data-start="283.4" data-duration="26.15" data-track-index="1"></div>
 
   <!--
   Narration — single track, replaces this comment in real videos.
@@ -64,17 +213,169 @@
            class="clip"
            src="audio/narration.wav"
            data-start="0"
-           data-duration="1"
+           data-duration="309.55"
            data-track-index="0"
   -->
 
 </div>
 
 <script>
-  // Chapter boundaries populated from chapter-timings.json by Task 7.
-  // GSAP timeline + per-phase visibility/entrance logic added in Tasks 7-10.
+  // Chapter boundaries from videos/samyak-financial-reconciliation/chapter-timings.json
+  // (real narration timing) + total narration duration (308.05s) + 1.5s trailing hold.
   window.__timelines = window.__timelines || {};
   const tl = gsap.timeline({ paused: true });
+
+  const T1 = 0;
+  const T2 = 34.1;
+  const T3 = 55.6;
+  const T4 = 99.1;
+  const T5 = 145.6;
+  const T6 = 189.1;
+  const T7 = 218.9;
+  const T8 = 247.0;
+  const T9 = 283.4;
+  const TOTAL = 308.05;
+  const END = TOTAL + 1.5; // 309.55 — trailing hold on the Closing chapter
+
+  // ============================================================
+  // Initial hidden states — set IMMEDIATELY via gsap.set() (outside
+  // the paused timeline, not tl.set() at t=0) so frame 0 renders the
+  // hidden state correctly even before the timeline is seeked/played.
+  // Clip-level visibility for #phase1..#phase9 is owned entirely by
+  // the framework (data-start/data-duration) — never touched here.
+  // ============================================================
+  gsap.set("#p1-overline", { y: 20, opacity: 0 });
+  gsap.set("#p1-mark", { width: 0 });
+  gsap.set("#p1-headline", { y: 24, opacity: 0 });
+  gsap.set("#p1-subline", { y: 20, opacity: 0 });
+  gsap.set("#p1-item-1", { x: -30, opacity: 0 });
+  gsap.set("#p1-item-2", { x: -30, opacity: 0 });
+  gsap.set("#p1-item-3", { x: -30, opacity: 0 });
+  gsap.set("#p1-aside-1", { opacity: 0 });
+  gsap.set("#p1-aside-2", { opacity: 0 });
+  gsap.set("#p1-triad-1", { y: 30, opacity: 0, scale: 0.9 });
+  gsap.set("#p1-triad-2", { y: 30, opacity: 0, scale: 0.9 });
+  gsap.set("#p1-triad-3", { y: 30, opacity: 0, scale: 0.9 });
+  gsap.set("#p1-favicon", { opacity: 0, scale: 0.7 });
+
+  // ============================================================
+  // PHASE 1 — HOOK (T1=0 -> T2=34.1)
+  // All reveals use the hidden-state-above + tl.to() pattern (never
+  // tl.from()) per step-by-step-reveal.md's hidden-until-reveal rule.
+  // ============================================================
+
+  // Beat 1 (0.0s) — cut to black panel, overline fades in.
+  tl.to("#p1-overline", { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.0);
+
+  // Beat 2 (2.4s) — underline mark sweeps under the overline (fills the
+  // 0.5 -> 5.4s gap before the headline; new geometry appearing = a beat).
+  tl.to("#p1-mark", { width: 260, duration: 0.6, ease: "power2.out" }, 2.4);
+
+  // Beat 3 (5.4s, "reconciliation still delays the close") — headline enters.
+  tl.to("#p1-headline", { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 5.4);
+
+  // Beat 4 (8.0s, "Not because transactions don't match") — subline enters.
+  tl.to("#p1-subline", { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 8.0);
+
+  // Beats 5-7 (12.4 / 15.4 / 18.4s) — ghost checklist step-reveals one item
+  // at a time, 3.0s apart, per step-by-step-reveal.md. Anchored to the real
+  // transcript.json words "Exceptions." (12.36) / "Approvals" (14.26) /
+  // "Adjustments" (16.56), spread to the required >=3s minimum spacing.
+  tl.to("#p1-item-1", { x: 0, opacity: 0.6, duration: 0.5, ease: "power2.out" }, 12.4);
+  tl.to("#p1-item-2", { x: 0, opacity: 0.6, duration: 0.5, ease: "power2.out" }, 15.4);
+  tl.to("#p1-item-3", { x: 0, opacity: 0.6, duration: 0.5, ease: "power2.out" }, 18.4);
+
+  // Beat 8 (19.3s, "months later, when auditors ask") — aside caption 1 enters.
+  tl.to("#p1-aside-1", { opacity: 1, duration: 0.5, ease: "power2.out" }, 19.3);
+
+  // Beat 9 (24.7s, "The real problem isn't matching") — aside caption swaps
+  // (item-replacement beat: caption 1 fades out, caption 2 fades in same slot).
+  tl.to("#p1-aside-1", { opacity: 0, duration: 0.4, ease: "power1.in" }, 24.7);
+  tl.to("#p1-aside-2", { opacity: 1, duration: 0.4, ease: "power1.out" }, 24.9);
+
+  // Beats 10-12 (26.6 / 27.6 / 28.9s, "control. transparency. auditability.")
+  // — the triad slams in word by word (quick stagger acceptable: narration
+  // names all three in one continuous breath), holding together after.
+  tl.to("#p1-triad-1", { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 26.6);
+  tl.to("#p1-triad-2", { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 27.6);
+  tl.to("#p1-triad-3", { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 28.9);
+
+  // Beat 13 (31.5s, "Samyak was built to solve") — brand favicon confirms
+  // the pivot; phase holds together until the T2 crossfade.
+  tl.to("#p1-favicon", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 31.5);
+
+  // ============================================================
+  // TRANSITION phase1 -> phase2 at T2 (34.1s): blur + crossfade on the
+  // -fx wrappers (never on the .clip.phase elements themselves — the
+  // framework hard-cuts those at their own data-start/data-duration
+  // boundary, so the outgoing fade must finish strictly before T2 and
+  // the incoming fade starts exactly at T2).
+  // ============================================================
+  tl.to("#phase1-fx", { filter: "blur(20px)", scale: 1.04, opacity: 0, duration: 0.5, ease: "power1.in" }, T2 - 0.5);
+  tl.set("#phase1-fx", { opacity: 0 }, T2); // hard kill — non-linear seeks can't land mid-fade
+  tl.set("#phase2-fx", { filter: "blur(20px)", scale: 0.97, opacity: 0 }, T2);
+  tl.to("#phase2-fx", { opacity: 1, duration: 0.3, ease: "power1.inOut", overwrite: "auto" }, T2);
+  tl.to("#phase2-fx", { filter: "blur(0px)", scale: 1, duration: 0.5, ease: "power1.out", overwrite: "auto" }, T2 + 0.2);
+
+  // ============================================================
+  // PHASE 2 — INTRODUCTION (T2=34.1 -> T3=55.6)
+  // ============================================================
+  const P2 = T2 + 0.1;
+
+  // Logo lock-up: natural CSS position/size (declared above) IS the
+  // final top-left brand-chrome corner (170x170 at 170,130). The "big,
+  // centered" intro state is reached purely via x/y/scale transforms
+  // (never left/top — gsap_non_transform_motion) so the shrink-to-corner
+  // motion later interpolates sub-pixel-smooth at any playback speed.
+  const LOGO_BIG_SCALE = 460 / 170;          // 460px wide when centered
+  const LOGO_BIG_X = (960 - 460 / 2) - 170;  // translate to horizontal center
+  const LOGO_BIG_Y = (400 - 460 / 2) - 130;  // translate to vertical center
+
+  gsap.set("#p2-logo", { opacity: 0, scale: LOGO_BIG_SCALE * 0.85, x: LOGO_BIG_X, y: LOGO_BIG_Y });
+  gsap.set("#p2-statement", { y: 20, opacity: 0 });
+  gsap.set("#p2-mark", { width: 0 });
+  gsap.set("#p2-chip-1", { y: 16, opacity: 0 });
+  gsap.set("#p2-chip-2", { y: 16, opacity: 0 });
+  gsap.set("#p2-chip-3", { y: 16, opacity: 0 });
+
+  // Beat 1 (P2 = 34.2s) — Samyak logo lock-up scales/fades in, centered.
+  tl.to("#p2-logo", { opacity: 1, scale: LOGO_BIG_SCALE, duration: 0.6, ease: "back.out(1.5)" }, P2);
+
+  // Beat 2 (37.5s, "AI-powered reconciliation platform") — positioning
+  // statement fades in below the logo.
+  tl.to("#p2-statement", { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 37.5);
+
+  // Beat 3 (40.5s) — marker sweep under "governed, faster closes" (fills the
+  // 38.1 -> 43.7s gap before the first capability chip; new geometry).
+  tl.to("#p2-mark", { width: "100%", duration: 0.6, ease: "power2.out" }, 40.5);
+
+  // Beats 4-6 (43.7 / 46.7 / 49.9s) — three capability chips step-reveal
+  // one at a time, >=3.0s apart, paced to "automatically matches
+  // transactions" / "surfaces only the exceptions" / "records every
+  // decision ... audit trail" per step-by-step-reveal.md.
+  tl.to("#p2-chip-1", { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 43.7);
+  tl.to("#p2-chip-2", { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 46.7);
+  tl.to("#p2-chip-3", { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }, 49.9);
+
+  // Beat 7 (53.59s, "Let's see how") — logo shrinks to the top-left
+  // brand-chrome corner (x/y/scale back to 0/0/1, its natural CSS
+  // position) as statement + chips fade out. This transition motion is
+  // the beat that satisfies the 5s pacing rule for the phase tail
+  // (50.35 -> 55.6 would otherwise be a 5.25s static gap).
+  tl.to("#p2-logo", { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, 53.59);
+  tl.to("#p2-statement", { opacity: 0, duration: 0.4, ease: "power1.in" }, 53.59);
+  tl.to("#p2-chip-row", { opacity: 0, duration: 0.4, ease: "power1.in" }, 53.59);
+
+  // ============================================================
+  // TRANSITION phase2 -> phase3 at T3 (55.6s): fade the -fx wrapper out,
+  // finishing strictly before the framework hard-cuts phase2 at its own
+  // data-start + data-duration boundary. Phase3 is an empty placeholder
+  // (built in Task 8) — its own clip-level visibility is entirely
+  // framework-managed, nothing to wire here yet.
+  // ============================================================
+  tl.to("#phase2-fx", { opacity: 0, duration: 0.4, ease: "power1.in" }, T3 - 0.4);
+  tl.set("#phase2-fx", { opacity: 0 }, T3); // hard kill — non-linear seeks can't land mid-fade
+
   window.__timelines["main"] = tl;
 </script>
 </body>
