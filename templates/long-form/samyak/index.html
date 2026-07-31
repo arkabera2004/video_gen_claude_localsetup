@@ -442,12 +442,12 @@
   }
   #p6-bubble-user {
     max-width: 780px; margin-left: auto;
-    background: var(--accent); color: #1A0800;
+    background: var(--accent); color: var(--bg);
     border-radius: 18px 18px 4px 18px; padding: 20px 28px;
     font-family: var(--sans); font-weight: 700; font-size: 28px; line-height: 1.3;
   }
   #p6-bubble-typing {
-    margin-top: 22px; width: fit-content;
+    margin-top: 22px; width: fit-content; overflow: hidden;
     background: var(--panel-light); border: 1px solid var(--border);
     border-radius: 18px 18px 18px 4px; padding: 18px 30px;
     font-family: var(--mono); font-weight: 700; font-size: 30px; color: var(--text-muted);
@@ -1296,6 +1296,12 @@
   gsap.set("#p6-bubble-user", { y: 16, opacity: 0 });
   gsap.set("#p6-bubble-typing", { opacity: 0 });
   gsap.set("#p6-bubble-response", { opacity: 0 });
+  // Lock the typing bubble's natural (border-box) height as an explicit
+  // pixel value so it can be tweened to 0 later — GSAP can't animate
+  // from an implicit "auto" height. Measured before any collapse tween runs.
+  const p6TypingBubble = document.getElementById("p6-bubble-typing");
+  const p6TypingNaturalHeight = p6TypingBubble ? p6TypingBubble.offsetHeight : 0;
+  gsap.set("#p6-bubble-typing", { height: p6TypingNaturalHeight });
   gsap.set("#p6-check-1", { y: 14, opacity: 0 });
   gsap.set("#p6-check-2", { y: 14, opacity: 0 });
   gsap.set("#p6-check-3", { y: 14, opacity: 0 });
@@ -1333,10 +1339,21 @@
   tl.to("#p6-bubble-typing", { opacity: 1, duration: 0.35, ease: "power2.out" }, 206.79);
 
   // Beat 11 (211.6 / 211.96s, "Answers come directly from your live
-  // financial data.") — clean handoff: the typing indicator fades out right
-  // as the copilot response bubble fades in below it (item-replacement in
-  // the same slot, no overlapping-opacity window).
-  tl.to("#p6-bubble-typing", { opacity: 0, duration: 0.3, ease: "power1.in" }, 211.6);
+  // financial data.") — clean handoff: the typing indicator fades out AND
+  // collapses its own layout box (height/padding/margin -> 0) right as the
+  // copilot response bubble fades in below it, so the response bubble
+  // slides up into the vacated slot instead of leaving a gap (no
+  // overlapping-opacity window either).
+  tl.to("#p6-bubble-typing", {
+    opacity: 0, height: 0, paddingTop: 0, paddingBottom: 0,
+    borderTopWidth: 0, borderBottomWidth: 0,
+    duration: 0.3, ease: "power1.in",
+  }, 211.6);
+  // marginTop is a layout prop that snaps to integer device pixels under slow
+  // GSAP motion (gsap_non_transform_motion lint rule) — instead of tweening
+  // it, snap it to 0 with tl.set() exactly when the collapse tween above
+  // finishes (opacity is already 0 by then, so the snap is invisible).
+  tl.set("#p6-bubble-typing", { marginTop: 0 }, 211.9);
   tl.to("#p6-bubble-response", { opacity: 1, duration: 0.5, ease: "power2.out" }, 211.96);
 
   // Beats 12-14 (215.14 / 215.89 / 216.76s, "Grounded. Traceable. Never
