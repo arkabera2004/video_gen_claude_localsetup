@@ -235,6 +235,16 @@ All three templates share the same **4-phase rhythm** (Phase 1 → 2 → 3 → 4
 
 Think of the phase contract as the song's tempo and bar count, and the per-template HTML/CSS as the chord voicing and instrumentation.
 
+### Long-form (1920×1080, one-off)
+
+Alongside the three shorts templates above, this repo also ships **one long-form template**: `templates/long-form/samyak/` — a fixed ~5-minute, 1920×1080, 9-chapter narrated product demo for [Samyak](https://github.com/arkabera2004/samyak) (near-black + orange accent, pulled from the real Samyak codebase palette). Unlike the shorts templates, it is **not brand-swappable or topic-driven** — its script is fixed, already-final content, not derived from a topic prompt. It exists as a reproducible pipeline for this one video (e.g. regenerating audio/timing after a future dependency upgrade), not as a starting point for other long-form videos.
+
+```bash
+archon workflow run create-samyak-longform --no-worktree
+```
+
+See [`.claude/skills/diy-yt-creator/new-samyak-longform.md`](.claude/skills/diy-yt-creator/new-samyak-longform.md) for the full playbook — pronunciation audit, Kokoro voice sampling, full-length TTS, transcript-anchored chapter timing, lint/inspect/preview, then two always-manual final steps: `npx hyperframes render` and an `ffmpeg` concat that bookends the rendered content with two pre-rendered intro/outro stinger clips.
+
 ### Adding your own template (let your coding agent do it)
 
 If neither shipped template fits, **ask your coding agent to clone one and modify it**. Three options below, ordered by how much design effort the agent is taking on. Pick the one that matches what you actually want — they get progressively more transformative.
@@ -398,11 +408,13 @@ videos/<slug>/
 │   ├── workflows/
 │   │   ├── create-classic-short.yaml           ← spawns a brand-neutral short (DEFAULT)
 │   │   ├── create-archon-short.yaml            ← spawns an Archon-themed short
-│   │   └── create-anthropic-short.yaml         ← spawns an Anthropic-themed short
+│   │   ├── create-anthropic-short.yaml         ← spawns an Anthropic-themed short
+│   │   └── create-samyak-longform.yaml         ← (re)produces the fixed Samyak long-form video
 │   ├── commands/
 │   │   ├── create-classic-short.md             ← AI command driving the classic playbook
 │   │   ├── create-archon-short.md              ← AI command driving the Archon playbook
-│   │   └── create-anthropic-short.md           ← AI command driving the Anthropic playbook
+│   │   ├── create-anthropic-short.md           ← AI command driving the Anthropic playbook
+│   │   └── create-samyak-longform.md           ← AI command driving the Samyak long-form playbook
 │   ├── plans/port-create-archon-short.md       ← origin-port reference
 │   └── config.yaml
 ├── .claude/
@@ -416,11 +428,14 @@ videos/<slug>/
 │   ├── classic/                                ← brand-neutral template (deep navy + blue/sky-blue) — DEFAULT
 │   ├── archon/                                 ← Archon-themed template (dark blue + cyan/magenta)
 │   └── anthropic/                              ← Anthropic-themed template (near-black + orange/cream)
+├── templates/long-form/
+│   └── samyak/                                 ← fixed 1920x1080, ~5min, 9-chapter Samyak product demo (not brand-swappable)
 ├── scripts/
 │   ├── kokoro-tts.py                           ← FREE local TTS (Apache-licensed, ~325MB model, espeak-ng)
 │   ├── elevenlabs-tts.py                       ← PAID ElevenLabs TTS with MP3 + ffmpeg decode
 │   ├── tts_lib.py                              ← chunked-generation lib for ElevenLabs (delta-regen)
 │   ├── compute_timings.py                      ← derives phase boundaries, slam_t, hero entrance, etc.
+│   ├── compute_timings_longform.py             ← derives real chapter boundaries for the Samyak long-form video from transcript.json
 │   └── list_voices.py                          ← list available ElevenLabs preset voices
 └── videos/<slug>/                              ← one folder per generated short
 ```

@@ -31,6 +31,14 @@ If the user asks for a different aesthetic that doesn't have a matching template
 
 All three playbooks share the same 11-step shape — copy template, draft script, generate TTS, compute timings, edit HTML, lint, inspect, preview. The deltas between them are palette, brand strings, default CTA URL, and template-specific pronunciation rules.
 
+## Long-form (non-brand-swappable, one-off)
+
+| Playbook | Template used | Use when |
+|---|---|---|
+| [new-samyak-longform.md](./new-samyak-longform.md) | `templates/long-form/samyak/` | Regenerating the fixed Samyak product-demo video (1920×1080, ~5min, 9 chapters) in the **Samyak dark-panel** aesthetic (near-black + orange accent, pulled from the real Samyak codebase palette). |
+
+`templates/long-form/samyak/` is architecturally different from the three shorts templates above: it's a **single fixed 1920×1080 long-form composition**, not a brand-swappable reusable family. Its script is already final (no research or drafting step) and its 9-phase composition is already built — the playbook exists for reproducibility (regenerating audio/timing if the video ever needs to be rebuilt) rather than for spawning new videos from it. Invoke via `archon workflow run create-samyak-longform --no-worktree` (no topic argument — slug and title are fixed).
+
 ## Hard rules across every playbook
 
 1. **Never auto-render.** Every workflow ends at `npx hyperframes preview videos/<slug>`. The user always triggers `npx hyperframes render` manually.

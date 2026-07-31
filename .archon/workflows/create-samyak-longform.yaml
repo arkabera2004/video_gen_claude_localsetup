@@ -1,0 +1,136 @@
+# create-samyak-longform — reproduce the Samyak 1920x1080 long-form video
+# from templates/long-form/samyak/, in the Samyak dark-panel aesthetic
+# (near-black + orange accent, pulled from the real arkabera2004/samyak
+# codebase palette).
+#
+# DAG flow (same 3-node shape as create-anthropic-short and the other
+# shorts workflows):
+#   parse-input (bash) -> precheck (bash) -> create-short (command, AI)
+#
+# This is NOT a topic-driven generator. Unlike the shorts workflows, this
+# video's slug, title, and script are fixed — this is a one-off long-form
+# video (Samyak's ~5-minute product narration), and this workflow exists so
+# the exact process that produced it (Tasks 2-11 of the
+# 2026-07-31-samyak-longform plan) is reproducible if the video ever needs
+# to be regenerated (e.g. after a dependency upgrade breaks the render).
+# It is not a brand-swappable template family like templates/shorts/* — no
+# $ARGUMENTS topic parsing, no slug-guessing, no duration derivation.
+#
+# Run with:
+#   archon workflow run create-samyak-longform --no-worktree
+#
+# Why --no-worktree: video artifacts (videos/samyak-financial-reconciliation/
+# audio/narration.wav, transcript.json, chapter-*.json, the rendered MP4)
+# belong on the working branch. Running this inside a worktree would dump
+# them into the worktree's checkout which then has to be merged back. Pin
+# worktree.enabled: false at the workflow level so the CLI rejects
+# --branch / --from and only allows in-place runs. (Same rationale as every
+# other workflow in this repo — see create-anthropic-short.yaml's header.)
+
+name: create-samyak-longform
+description: |
+  Use when: User wants to (re)produce the Samyak financial-reconciliation
+  long-form video — the fixed 1920x1080, ~5-minute product narration video
+  built from templates/long-form/samyak/.
+  Triggers: "create samyak longform", "regenerate the samyak video", "rebuild
+            the samyak long-form video", "re-render samyak from scratch".
+  Does: Verifies templates/long-form/samyak/ exists -> copies it to
+        videos/samyak-financial-reconciliation/ -> runs the fixed playbook
+        (pronunciation audit on the already-final script -> voice sampling
+        -> full Kokoro TTS narration -> chapter-timing computation against
+        the real transcript -> lint/inspect the already-built 9-phase
+        composition -> preview). Never auto-renders and never runs the
+        ffmpeg bookend assembly automatically — both are manual, per this
+        repo's "render is always manual" convention.
+  NOT for: Any other video (use the shorts workflows for topic-driven
+            Shorts). This workflow has no research step and no
+            narration-drafting step — the script and the composition HTML
+            are both already final in templates/long-form/samyak/.
+
+provider: claude
+model: sonnet
+
+worktree:
+  enabled: false   # Video artifacts must land on the working branch — see header
+
+nodes:
+  # ── Layer 0 ─────────────────────────────────────────────────────────────────
+  # Fixed inputs — no $ARGUMENTS parsing. Slug and title are constants for
+  # this one-off video, not derived from a topic string. (Deliberately NOT
+  # reusing create-anthropic-short.yaml's stopword/slug-guessing bun script —
+  # there is nothing to guess here.)
+  - id: parse-input
+    bash: |
+      set -euo pipefail
+      TMP=$(mktemp --suffix=.js)
+      trap 'rm -f "$TMP"' EXIT
+      cat > "$TMP" <<'JS'
+      console.log(JSON.stringify({
+        slug: "samyak-financial-reconciliation",
+        title: "Samyak — Financial Reconciliation, Done Right",
+      }));
+      JS
+      # Same bash-wrapper pattern as every other workflow in this repo (see
+      # CLAUDE.md Gotchas): Bun on Windows truncates `bun -e <script>` at the
+      # first newline when spawned via Node's execFile — write to a tmp file
+      # and `bun run` it instead, even though this script has no branching
+      # logic to lose.
+      bun --no-env-file run "$TMP"
+    timeout: 30000
+
+  # ── Layer 1 ─────────────────────────────────────────────────────────────────
+  # Verify preconditions before the AI session starts:
+  #   - templates/long-form/samyak/ exists
+  #   - npx hyperframes is reachable
+  #
+  # Re-run behavior for videos/samyak-financial-reconciliation/: unlike the
+  # shorts workflows, this directory is EXPECTED to already exist on disk on
+  # any machine that has produced the video before — videos/** is gitignored
+  # repo-wide (deliberate policy, see CLAUDE.md / plan progress notes), so
+  # the folder is untracked but persists locally. Mirroring
+  # create-anthropic-short.yaml's precheck exactly (FATAL if videos/<slug>
+  # exists) would make every re-run of this workflow fail on the very
+  # machine most likely to invoke it. Instead: warn and continue, rather
+  # than block. `cp -r` in the create-short step below will overwrite
+  # existing files in place; if the user wants a truly clean slate (fresh
+  # TTS + fresh chapter timings) they should delete
+  # videos/samyak-financial-reconciliation/ themselves before running.
+  - id: precheck
+    depends_on: [parse-input]
+    bash: |
+      set -euo pipefail
+
+      slug=$(echo $parse-input.output | jq -r '.slug')
+
+      if [ -z "$slug" ] || [ "$slug" = "null" ]; then
+        echo "FATAL: parse-input did not produce a slug"
+        exit 1
+      fi
+
+      if [ ! -d templates/long-form/samyak ]; then
+        echo "FATAL: templates/long-form/samyak does not exist in this repo"
+        exit 1
+      fi
+
+      if [ -d "videos/$slug" ]; then
+        echo "NOTE: videos/$slug already exists (expected — videos/** is gitignored, so this is a re-run on a machine that already produced the video). Continuing; the create-short step will overwrite in place. Delete the folder first for a fully fresh run (new TTS + new chapter timings)."
+      fi
+
+      if ! command -v npx >/dev/null 2>&1; then
+        echo "FATAL: npx is not on PATH — install Node.js + pnpm first"
+        exit 1
+      fi
+
+      echo "OK slug=$slug"
+    timeout: 30000
+
+  # ── Layer 2 ─────────────────────────────────────────────────────────────────
+  # The actual (re)build — one AI session that follows the
+  # new-samyak-longform playbook end-to-end. Long idle timeout: full-length
+  # Kokoro TTS on ~310s of narration, chapter-timing computation, and
+  # lint/inspect over a 9-phase composition each take real time.
+  - id: create-short
+    command: create-samyak-longform
+    depends_on: [precheck]
+    context: fresh
+    idle_timeout: 1800000   # 30 minutes per idle stretch
