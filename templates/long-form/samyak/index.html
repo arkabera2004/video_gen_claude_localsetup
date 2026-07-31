@@ -288,10 +288,12 @@
   // Beat 8 (19.3s, "months later, when auditors ask") — aside caption 1 enters.
   tl.to("#p1-aside-1", { opacity: 1, duration: 0.5, ease: "power2.out" }, 19.3);
 
-  // Beat 9 (24.7s, "The real problem isn't matching") — aside caption swaps
+  // Beat 9 (24.5s/24.7s, "The real problem isn't matching") — aside caption swaps
   // (item-replacement beat: caption 1 fades out, caption 2 fades in same slot).
+  // aside-2 fade-in anchored to transcript word "The" (start 24.54s) — also keeps
+  // the aside-1→aside-2 pacing gap at 4.7s, comfortably under the 5.0s visual-pacing cap.
   tl.to("#p1-aside-1", { opacity: 0, duration: 0.4, ease: "power1.in" }, 24.7);
-  tl.to("#p1-aside-2", { opacity: 1, duration: 0.4, ease: "power1.out" }, 24.9);
+  tl.to("#p1-aside-2", { opacity: 1, duration: 0.4, ease: "power1.out" }, 24.5);
 
   // Beats 10-12 (26.6 / 27.6 / 28.9s, "control. transparency. auditability.")
   // — the triad slams in word by word (quick stagger acceptable: narration
