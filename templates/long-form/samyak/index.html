@@ -183,7 +183,7 @@
   .p3-pill-icon {
     width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--mono); font-weight: 800; font-size: 20px; color: #05070A;
+    font-family: var(--mono); font-weight: 800; font-size: 20px; color: var(--bg);
   }
   .p3-pill-label {
     font-family: var(--sans); font-weight: 700; font-size: 28px; color: var(--text-1);
@@ -215,6 +215,12 @@
     padding: 8px 18px; border-radius: 999px;
     background: rgba(34, 197, 94, 0.14); border: 1px solid var(--ok);
     font-family: var(--mono); font-weight: 700; font-size: 22px; color: var(--ok);
+  }
+  #p3-review-tag {
+    position: absolute; top: 34px; right: 38px;
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(245, 158, 11, 0.14); border: 1px solid var(--warn);
+    font-family: var(--mono); font-weight: 700; font-size: 22px; color: var(--warn);
   }
   .p3-field-row {
     display: flex; justify-content: space-between; align-items: center;
@@ -410,6 +416,7 @@
           <span class="p3-card-title">Receipt Photo</span>
         </div>
         <div id="p3-confirmed-badge">&#10003; Confirmed</div>
+        <div id="p3-review-tag">Low confidence &rarr; review</div>
         <div class="p3-field-row first">
           <span class="p3-field-label">Vendor</span>
           <span class="p3-field-value">Kestrel Supply Co.<span class="p3-confidence-pill">97%</span></span>
@@ -691,6 +698,7 @@
   gsap.set("#p3-mt940-badge", { opacity: 0, scale: 0.8 });
   gsap.set("#p3-receipt-card", { y: 30, opacity: 0 });
   gsap.set("#p3-confirmed-badge", { opacity: 0, scale: 0.8 });
+  gsap.set("#p3-review-tag", { opacity: 0, scale: 0.8 });
   gsap.set("#p3-caption-1", { opacity: 0 });
   gsap.set("#p3-caption-2", { opacity: 0 });
   gsap.set("#p3-truth-badge", { opacity: 0, scale: 0.85 });
@@ -710,16 +718,19 @@
   // Beat 3 (57.0s, "to your financial ecosystem") — headline enters.
   tl.to("#p3-headline", { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 57.0);
 
-  // Beats 4-7 (58.9 / 61.9 / 64.9 / 67.9s) — 4-item source row step-reveals
-  // one system at a time, spread to the required >=3.0s minimum spacing
-  // per step-by-step-reveal.md (real narration names all 4 within ~3.7s,
-  // same "anchor first item, spread the rest" treatment as Phase 1's
-  // ghost checklist). Anchored to "General" (58.9) / "Accounts" (59.86) /
-  // "Payroll." (61.21) / "Consolidation" (61.85).
+  // Beats 4-7 (58.9 / 59.86 / 61.21 / 61.85s) — 4-item source row
+  // step-reveals one system at a time, re-anchored to the REAL transcript
+  // word timestamps (Task 8 review fix): narration names all 4 systems in
+  // a tight ~2.95s span, so honoring step-by-step-reveal.md's >=3.0s
+  // spacing floor would have dislocated later items several seconds past
+  // their spoken word (the exact failure the rule exists to prevent, per
+  // the rule's own narration-sync-over-numeric-floor priority). Anchored
+  // to "General" (58.9) / "Accounts" (59.86) / "Payroll." (61.21) /
+  // "Consolidation" (61.85) — each within ~0.05s of its real word.
   tl.to("#p3-src-1", { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 58.9);
-  tl.to("#p3-src-2", { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 61.9);
-  tl.to("#p3-src-3", { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 64.9);
-  tl.to("#p3-src-4", { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 67.9);
+  tl.to("#p3-src-2", { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 59.86);
+  tl.to("#p3-src-3", { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 61.21);
+  tl.to("#p3-src-4", { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 61.85);
 
   // Beat 8 (65.3s, "SWIFT M T nine forty engine") — bank-statement card
   // mockup slides in with its 3 parsed fields (date/amount/reference).
@@ -742,19 +753,39 @@
   // Beat 12 (76.8s, "snap a photo") — receipt-photo card mockup appears.
   tl.to("#p3-receipt-card", { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 76.8);
 
-  // Beats 13-16 (79.7 / 82.7 / 85.7 / 88.7s) — 4 extracted fields
+  // Beats 13-16 (79.7 / 80.2 / 80.8 / 81.4s) — 4 extracted fields
   // (vendor/amount/currency/date), each with its own confidence pill,
-  // revealed one at a time, spread to the required >=3.0s minimum
-  // spacing. Anchored to "vendor," (79.74) / "amount," (80.22) /
-  // "currency," (80.75) / "date," (81.4).
+  // re-anchored to the REAL transcript word timestamps (Task 8 review
+  // fix): narration names all 4 fields in a tight ~1.66s span, so the
+  // >=3.0s spacing floor would have pushed later fields (esp. "date")
+  // up to 7.3s past their spoken word, landing during unrelated
+  // narration. Anchored to "vendor," (79.74) / "amount," (80.22) /
+  // "currency," (80.75) / "date," (81.4) — each within ~0.05s of its
+  // real word. This clusters the 4 reveals within ~1.7s of each other
+  // (the step-by-step-reveal.md quick-stagger exception for items named
+  // in rapid succession), which opens a gap before the next beat — see
+  // the new #p3-review-tag beat below, added to keep the visual-pacing
+  // 5s-gap rule satisfied through the rest of the phase.
   const p3ReceiptRows = document.querySelectorAll("#p3-receipt-card .p3-field-row");
   tl.to(p3ReceiptRows[0], { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 79.7);
-  tl.to(p3ReceiptRows[1], { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 82.7);
-  tl.to(p3ReceiptRows[2], { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 85.7);
-  tl.to(p3ReceiptRows[3], { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 88.7);
+  tl.to(p3ReceiptRows[1], { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 80.2);
+  tl.to(p3ReceiptRows[2], { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 80.8);
+  tl.to(p3ReceiptRows[3], { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 81.4);
 
-  // Beat 17 (90.7s, "Once confirmed") — confirmed checkmark badge pops
-  // onto the receipt card.
+  // Beat 16b (86.0s, "low,") — NEW beat added by the Task 8 review fix.
+  // Re-anchoring the 4 field reveals to real narration (above) collapsed
+  // them into a ~1.7s cluster ending at 81.85s, leaving an 8.85s gap to
+  // the next beat (confirmed-badge at 90.7s) — a new visual-pacing-5s
+  // violation introduced by the retiming. This warning-colored review
+  // tag lands in the SAME slot #p3-confirmed-badge later occupies,
+  // carrying real new content ("If confidence is low, it asks for a
+  // quick human review.") and closes the gap to <=4.3s on both sides.
+  tl.to("#p3-review-tag", { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 86.0);
+
+  // Beat 17 (90.4 / 90.7s, "Once confirmed") — clean handoff: the review
+  // tag fades out just as the confirmed checkmark badge pops into the
+  // same slot (same overlapping-element pattern as the p3-caption swap).
+  tl.to("#p3-review-tag", { opacity: 0, duration: 0.3, ease: "power1.in" }, 90.4);
   tl.to("#p3-confirmed-badge", { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 90.7);
 
   // Beat 18 (92.0s) — caption 2 clears out ahead of the convergence beat
@@ -826,21 +857,24 @@
   // slides in with its "Deterministic" badge (--ok accent).
   tl.to("#p4-tier-1", { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 101.9);
 
-  // Beats 4-7 (103.4 / 106.4 / 109.4 / 112.4s) — Level One's 4 sub-points
-  // step-reveal one at a time, spread to the required >=3.0s minimum
-  // spacing (4 items, not eligible for the 2-3-item quick exception).
-  // Anchored to "Exact" (103.36) / "Invoice" (104.63) / "Purchase"
-  // (106.05) / "Business-day" (107.06).
+  // Beats 4-7 (103.4 / 104.6 / 106.1 / 107.1s) — Level One's 4 sub-points
+  // step-reveal one at a time, re-anchored to the REAL transcript word
+  // timestamps (Task 8 review fix): narration names all 4 sub-points in
+  // a ~3.7s span, so the >=3.0s spacing floor pushed "Business-day
+  // tolerance" 5.3s past its spoken word, landing during "Level Two"
+  // narration instead. Anchored to "Exact" (103.36) / "Invoice" (104.63)
+  // / "Purchase" (106.05) / "Business-day" (107.06) — each within ~0.05s
+  // of its real word.
   tl.to("#p4-l1-sp1", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 103.4);
-  tl.to("#p4-l1-sp2", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 106.4);
-  tl.to("#p4-l1-sp3", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 109.4);
+  tl.to("#p4-l1-sp2", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 104.6);
+  tl.to("#p4-l1-sp3", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 106.1);
+  tl.to("#p4-l1-sp4", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 107.1);
 
   // Beat 8 (110.6s, "Level Two") — Level Two tier card slides in with its
-  // "Fuzzy / Netting" badge (--info-blue accent), while Level One's last
-  // sub-point is still due (different card, no spacing conflict).
+  // "Fuzzy / Netting" badge (--info-blue accent). Now fires after all 4
+  // Level One sub-points (previously "Business-day tolerance" fired
+  // after this beat; re-anchoring to real narration moved it earlier).
   tl.to("#p4-tier-2", { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 110.6);
-
-  tl.to("#p4-l1-sp4", { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 112.4);
 
   // Beats 9-11 (113.3 / 114.8 / 115.9s) — Level Two's 3 sub-points reveal
   // in quick stagger (narration names all 3 in one continuous breath —
