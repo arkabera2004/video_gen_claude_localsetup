@@ -20,3 +20,33 @@ Chapter map (see the same plan doc's Task 7-10 for per-chapter content):
 
 Bookend clips (`generic_vids/`) are NOT part of this composition — they're
 concatenated onto the rendered output via ffmpeg in Task 11.
+
+## Known, accepted lint warnings
+
+`npx hyperframes lint templates/long-form/samyak` reports 3 warnings, all
+known and accepted (not regressions to chase):
+
+1. `duplicate_media_discovery_risk` — `#p2-logo` and `#p9-logo` both load
+   `assets/samyak-logo-dark.svg` with identical source/start/duration (the
+   Samyak wordmark appears once in the Introduction chapter and once in the
+   Closing chapter, which is intentional bookending). Accepted as-is rather
+   than forking the asset into a duplicate file.
+2. `composition_file_too_large` — `index.html` is a single 9-chapter,
+   ~1300-line file rather than split into `compositions/*.html`
+   sub-compositions. Acceptable for this one-off long-form video; not worth
+   the sub-composition-wiring risk (see
+   `.claude/rules/sub-composition-wiring.md`) for a video that won't be
+   reused as a template base.
+3. `timeline_track_too_dense` — track 1 carries all 9 phase-mount elements.
+   Same rationale as #2.
+
+## Implicit font dependency
+
+`--sans: 'Inter'` and `--mono: 'JetBrains Mono'` are declared as CSS custom
+properties but are never `@font-face`- or `<link>`-loaded in `index.html`.
+This matches the pre-existing convention in the shorts templates (not a
+regression introduced here) — the composition implicitly depends on the
+HyperFrames render environment providing these fonts (or falling back to a
+system sans/mono substitute). Future maintainers: if rendered output shows
+an unexpected fallback font, this is why — add explicit font loading if it
+becomes a problem.

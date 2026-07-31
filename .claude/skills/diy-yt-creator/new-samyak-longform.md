@@ -193,6 +193,23 @@ closely (small drift only if Kokoro's model version changed). Materially
 different boundaries mean something upstream changed — flag to the user
 before proceeding rather than silently re-timing the composition.
 
+**If chapter-boundary detection raises**: `find_chapter_boundaries` raises a
+`ValueError` naming the chapter number and the exact opener phrase it
+couldn't find (e.g. a future Kokoro/TTS version tokenizes a word
+differently than `chapter-openers.json` expects — contractions, hyphenation,
+or number formatting can all shift). To recover:
+
+1. Read the error message for the chapter number and missing phrase.
+2. Open `videos/samyak-financial-reconciliation/transcript.json` and look
+   around the word index right after the *previous* chapter's successfully
+   found boundary (the search resumes from there, so the real occurrence
+   must be shortly after it).
+3. Find the actual wording Kokoro produced for that spot — it may differ
+   in capitalization, punctuation, or word-splitting from what
+   `chapter-openers.json` expects.
+4. Edit the corresponding entry in `chapter-openers.json` to match the real
+   transcript wording, then re-run `scripts/compute_timings_longform.py`.
+
 ### 6. Wire the audio element
 
 The template ships `<audio id="narration">` **commented out** (it has no
