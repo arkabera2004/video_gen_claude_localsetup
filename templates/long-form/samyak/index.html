@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Samyak — Financial Reconciliation, Done Right</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  :root {
+    --bg: #05070A;
+    --panel: #0D1117;
+    --panel-light: #131A24;
+    --border: #1F2937;
+    --text-1: #F1F5F9;
+    --text-2: #94A3B8;
+    --text-muted: #64748B;
+    --accent: #F0731A;
+    --accent-light: #FA8D23;
+    --accent-dark: #DC440C;
+    --danger: #f43f5e;
+    --warn: #f59e0b;
+    --ok: #22c55e;
+    --info-blue: #38bdf8;
+    --purple: #a855f7;
+    --sans: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px;
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: var(--sans);
+    overflow: hidden;
+  }
+  .clip { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; }
+  .phase { visibility: hidden; }
+</style>
+</head>
+<body>
+<div id="root"
+     data-composition-id="main"
+     data-start="0"
+     data-duration="310"
+     data-width="1920"
+     data-height="1080">
+
+  <!-- Placeholder data-start values below are sequential (0..8) purely to avoid
+       same-track overlap during lint. Task 7 replaces every data-start/data-duration
+       with real values derived from chapter-timings.json and the narration duration. -->
+  <div id="phase1" class="clip phase" data-start="0" data-duration="1" data-track-index="1"></div>
+  <div id="phase2" class="clip phase" data-start="1" data-duration="1" data-track-index="1"></div>
+  <div id="phase3" class="clip phase" data-start="2" data-duration="1" data-track-index="1"></div>
+  <div id="phase4" class="clip phase" data-start="3" data-duration="1" data-track-index="1"></div>
+  <div id="phase5" class="clip phase" data-start="4" data-duration="1" data-track-index="1"></div>
+  <div id="phase6" class="clip phase" data-start="5" data-duration="1" data-track-index="1"></div>
+  <div id="phase7" class="clip phase" data-start="6" data-duration="1" data-track-index="1"></div>
+  <div id="phase8" class="clip phase" data-start="7" data-duration="1" data-track-index="1"></div>
+  <div id="phase9" class="clip phase" data-start="8" data-duration="1" data-track-index="1"></div>
+
+  <audio id="narration" class="clip" data-start="0" data-duration="1"
+         src="audio/narration.wav" data-track-index="0"></audio>
+
+</div>
+
+<script>
+  // Chapter boundaries populated from chapter-timings.json by Task 7.
+  // GSAP timeline + per-phase visibility/entrance logic added in Tasks 7-10.
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
